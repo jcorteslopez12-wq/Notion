@@ -23,7 +23,6 @@
   html, body { width: 100%; overflow-x: hidden; background: #fff; font-family: 'Roboto Mono', monospace; color: var(--text-main); }
   .page-wrapper { width: 100%; max-width: 480px; margin: 0 auto; background: #fff; padding-bottom: 26px; }
 
-  /* Top progress + banner */
   .top-pink-bar { width: 100%; height: 18px; background: var(--pink-bar); }
   .progress-card {
     width: calc(100% - 20px); margin: 8px auto 6px; padding: 9px 10px 11px;
@@ -40,7 +39,6 @@
   .top-banner-layer { width: 100%; max-height: 105px; overflow: hidden; line-height: 0; }
   .top-banner-full-img { width: 100%; height: 100%; max-height: 105px; object-fit: cover; display: block; }
 
-  /* Contents + pet */
   .contents-section { width: 100%; padding: 10px 12px; display: flex; align-items: stretch; gap: 10px; }
   .contents-col { flex: 1.35; min-width: 0; }
   .contents-title { font-size: clamp(11.5px, 3.4vw, 13px); font-weight: 700; color: #222; margin-bottom: 6px; white-space: nowrap; outline: none; }
@@ -58,7 +56,6 @@
   }
   .home-btn.active, .home-btn:active { transform: scale(0.96); background: #fff0f6; }
 
-  /* Minigame */
   .minigame-wrap { display: none; width: calc(100% - 16px); margin: 2px auto 12px; padding: 7px; border-radius: 14px; background: #f9d5e5; }
   .minigame-wrap.open, .day-tab-drawer.open, .space-drawer.open { display: block; animation: fadePop 0.16s ease; }
   @keyframes fadePop { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
@@ -90,7 +87,6 @@
   .angel-circle-img { width: 62px; height: 62px; object-fit: contain; image-rendering: pixelated; border-radius: 50%; animation: idleBreath 3.2s ease-in-out infinite; }
   .game-reset-btn { padding: 2px 8px; border-radius: 999px; border: 1px solid #dca0bc; background: #fff; color: #9e5677; font-family: inherit; font-size: 8.5px; font-weight: 700; cursor: pointer; }
 
-  /* Music station */
   .music-station-section { width: calc(100% - 20px); margin: 8px auto 0; padding: 12px; border-radius: 18px; background: var(--yellow-soft); display: flex; flex-direction: column; gap: 8px; }
   .music-station-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .music-station-title { font-size: clamp(15px, 4.4vw, 18px); font-weight: 700; line-height: 1.18; color: #e97da8; min-width: 82px; }
@@ -110,7 +106,6 @@
   .ipod-url-input { flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 9px; outline: none; }
   .ipod-url-save { border: none; border-radius: 999px; background: #f7b8d4; color: #7d3656; font-family: inherit; font-size: 8.5px; font-weight: 700; padding: 3px 8px; cursor: pointer; }
 
-  /* Day cards + drawers + calendar + my space */
   .day-cards-section { width: calc(100% - 20px); margin: 10px auto 0; padding: 12px 12px 14px; border-radius: 18px; background: var(--pink-soft); }
   .day-cards-header { font-size: clamp(13px, 3.8vw, 15px); font-weight: 700; color: #7a7378; margin-bottom: 10px; outline: none; }
   .day-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
@@ -130,7 +125,6 @@
   .mini-add-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .mini-input { flex: 1; min-width: 85px; height: 28px; padding: 0 9px; border-radius: 999px; border: 1.5px solid var(--pink-border); background: #fffbfd; font-family: inherit; font-size: 10px; outline: none; }
   .mini-btn { height: 28px; padding: 0 11px; border-radius: 999px; border: 1.5px solid #e29ec0; background: var(--yellow-soft); color: #7d4a62; font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-  .mini-btn.pink { background: #fce0ed; color: #96446a; }
 
   .todo-list-box { display: flex; flex-direction: column; gap: 6px; }
   .todo-item-row { display: flex; align-items: center; gap: 7px; background: #fff9fc; border: 1px solid #f4d3e3; border-radius: 10px; padding: 6px 8px; font-size: 10px; }
@@ -167,7 +161,6 @@
   .journal-title { font-size: 11px; font-weight: 700; color: var(--pink-accent); margin-bottom: 6px; }
   .journal-textarea { width: 100%; min-height: 78px; padding: 8px 9px; border-radius: 12px; border: 1.5px solid var(--pink-border); background: #fffbfd; font-family: inherit; font-size: 10px; resize: vertical; outline: none; }
 
-  /* Calendar */
   .calendar-section { width: calc(100% - 20px); margin: 12px auto 0; padding: 12px; border-radius: 18px; background: #fff; border: 1.5px solid #ecc0d4; box-shadow: 0 2px 8px rgba(217, 130, 168, 0.1); }
   .cal-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
   .cal-month-title { font-size: 12.5px; font-weight: 700; color: var(--pink-accent); text-align: center; flex: 1; }
@@ -194,7 +187,6 @@
   .cal-habit-mini-item { display: flex; align-items: center; gap: 6px; font-size: 9px; color: #4f3542; }
   .cal-mood-summary { font-size: 9px; color: #7d5869; }
 
-  /* My space */
   .my-space-section { width: calc(100% - 20px); margin: 12px auto 0; padding: 12px; border-radius: 18px; background: var(--yellow-card); border: 1.5px solid #eedc8c; }
   .my-space-banner { width: 100%; padding: 8px 12px; border-radius: 14px; background: #f9d5e5; border: 1.5px solid var(--pink-border); text-align: center; font-size: 14px; font-weight: 700; color: #b84d7e; margin-bottom: 10px; }
   .my-space-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
@@ -394,6 +386,48 @@
   const toIsoDate = (y, mIdx, d) => `${y}-${String(mIdx + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const getDaysInCurrentMonth = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(); };
 
+  const todayObj = new Date();
+  let calYear = todayObj.getFullYear(), calMonth = todayObj.getMonth();
+  let selectedIsoDate = toIsoDate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+
+  function getHabitsData() {
+    const mKey = getMonthKey();
+    const s = readStore(KEYS.habits, null);
+    if (s && s.monthKey === mKey && Array.isArray(s.weekDaysChecked)) return s;
+    return { monthKey: mKey, weekDaysChecked: HABITS_LIST.map(() => Array(7).fill(false)), monthDayChecks: HABITS_LIST.map(() => []) };
+  }
+
+  /* Syncs top buttons / habits into the calendar for the active day */
+  function syncTopButtonToHabit(statKey, completed) {
+    const mapKeyToHabitIdx = {
+      water: 0,
+      exercise: 1,
+      sleep: 2,
+      food: 3,
+      joy: 4
+    };
+    const hIdx = mapKeyToHabitIdx[statKey];
+    if (typeof hIdx !== "number") return;
+
+    const [yS, mS, dS] = selectedIsoDate.split("-");
+    const selMonthKey = `${yS}-${mS}`;
+    const dayNum = Number(dS);
+    const data = getHabitsData();
+    if (data.monthKey !== selMonthKey) return;
+
+    const set = new Set(data.monthDayChecks[hIdx] || []);
+    if (completed) set.add(dayNum);
+    else set.delete(dayNum);
+    data.monthDayChecks[hIdx] = [...set].sort((a, b) => a - b);
+
+    const weekDayIdx = (new Date(Number(yS), Number(mS) - 1, dayNum).getDay() + 6) % 7;
+    data.weekDaysChecked[hIdx][weekDayIdx] = completed;
+
+    writeStore(KEYS.habits, data);
+    if (currentOpenTab === "habits") renderDayTabContent("habits");
+    renderCalendar();
+  }
+
   /* Minigame & top progress */
   let activeTimedMode = null, timerSeconds = 0, timerIntervalId = null, quickActionTimeoutId = null;
 
@@ -457,6 +491,12 @@
     clearInterval(timerIntervalId); activeTimedMode = mode; timerSeconds = 0;
     document.getElementById("btn-sleep")?.classList.toggle("toggled-on", mode === "sleep");
     document.getElementById("btn-going-out")?.classList.toggle("toggled-on", mode === "going-out");
+    if (mode === "sleep") {
+      const s = getHamsterStats();
+      s.sleep = Math.min(100, Number(s.sleep || 0) + 25);
+      saveHamsterStats(s);
+      syncTopButtonToHabit("sleep", true);
+    }
     restoreDefaultScene(); updateTimerBadge();
     timerIntervalId = setInterval(() => { timerSeconds += 1; updateTimerBadge(); }, 1000);
   }
@@ -465,6 +505,7 @@
     const s = getHamsterStats();
     s[key] = Math.min(100, Number(s[key] || 0) + amt);
     saveHamsterStats(s);
+    syncTopButtonToHabit(key, true);
     setStageScene({ src: imgSrc, captionText: labelText, isActionImage: true, animType: "hop" });
     clearTimeout(quickActionTimeoutId);
     quickActionTimeoutId = setTimeout(() => { quickActionTimeoutId = null; restoreDefaultScene(); }, 2000);
@@ -528,7 +569,7 @@
   document.getElementById("ipodSaveUrlBtn")?.addEventListener("click", () => renderIpod(document.getElementById("ipodUrlInput")?.value || "", true));
   document.getElementById("ipodUrlInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") renderIpod(e.target.value, true); });
 
-  /* Generic list renderer (used by Do it, Shopping, Calendar Events, Playlist del dia) */
+  /* Generic list renderer */
   function renderChecklistBox({ container, getItems, setItems, placeholders, formatRow, onChange }) {
     container.innerHTML = "";
     const addRow = document.createElement("div");
@@ -604,10 +645,8 @@
   function renderDayTabContent(tab) {
     const body = document.getElementById("dayTabBody");
     if (!body) return;
-    if (tab === "do-it") {
-      const rerender = () => renderDoItTab(body);
-      renderDoItTab(body, rerender);
-    } else if (tab === "habits") renderHabitsTab(body);
+    if (tab === "do-it") renderDoItTab(body);
+    else if (tab === "habits") renderHabitsTab(body);
     else if (tab === "meal") renderMealTab(body);
     else if (tab === "shopping") renderShoppingTab(body);
     else if (tab === "mood") renderMoodAndJournalTab(body);
@@ -623,13 +662,6 @@
     });
   }
 
-  function getHabitsData() {
-    const mKey = getMonthKey();
-    const s = readStore(KEYS.habits, null);
-    if (s && s.monthKey === mKey && Array.isArray(s.weekDaysChecked)) return s;
-    return { monthKey: mKey, weekDaysChecked: HABITS_LIST.map(() => Array(7).fill(false)), monthDayChecks: HABITS_LIST.map(() => []) };
-  }
-
   function renderHabitsTab(body) {
     const data = getHabitsData(), totalDays = getDaysInCurrentMonth(), maxMarks = HABITS_LIST.length * totalDays;
     const totalMarks = data.monthDayChecks.reduce((a, b) => a + (b?.length || 0), 0);
@@ -643,11 +675,22 @@
   }
 
   function toggleHabitWeekDay(hIdx, dIdx, checked) {
-    const data = getHabitsData(), day = new Date().getDate();
+    const data = getHabitsData();
     data.weekDaysChecked[hIdx][dIdx] = checked;
-    const set = new Set(data.monthDayChecks[hIdx] || []);
-    checked ? set.add(day) : set.delete(day);
-    data.monthDayChecks[hIdx] = [...set];
+
+    const [yS, mS, dS] = selectedIsoDate.split("-");
+    const selDate = new Date(Number(yS), Number(mS) - 1, Number(dS));
+    const selWeekDay = (selDate.getDay() + 6) % 7;
+    const targetDate = new Date(selDate);
+    targetDate.setDate(selDate.getDate() + (dIdx - selWeekDay));
+
+    if (getMonthKey(targetDate) === data.monthKey) {
+      const targetDayNum = targetDate.getDate();
+      const set = new Set(data.monthDayChecks[hIdx] || []);
+      checked ? set.add(targetDayNum) : set.delete(targetDayNum);
+      data.monthDayChecks[hIdx] = [...set].sort((a, b) => a - b);
+    }
+
     writeStore(KEYS.habits, data);
     if (currentOpenTab === "habits") renderDayTabContent("habits");
     renderCalendar();
@@ -736,24 +779,11 @@
     if (btn) { btn.href = href || "#"; btn.classList.toggle("empty", !href); }
   }
 
-  /* Synced calendar */
-  const todayObj = new Date();
-  let calYear = todayObj.getFullYear(), calMonth = todayObj.getMonth();
-  let selectedIsoDate = toIsoDate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
-
+  /* Synced calendar (habit progress driven by top controls/habits) */
   function togglePeriodForDate(iso) {
     const set = new Set(readStore(KEYS.period, []));
     set.has(iso) ? set.delete(iso) : set.add(iso);
     writeStore(KEYS.period, [...set].sort());
-    renderCalendar();
-  }
-
-  function toggleHabitCalDate(hIdx, dayNum, checked) {
-    const data = getHabitsData(), set = new Set(data.monthDayChecks[hIdx] || []);
-    checked ? set.add(dayNum) : set.delete(dayNum);
-    data.monthDayChecks[hIdx] = [...set].sort((a, b) => a - b);
-    writeStore(KEYS.habits, data);
-    if (currentOpenTab === "habits") renderDayTabContent("habits");
     renderCalendar();
   }
 
@@ -789,14 +819,17 @@
 
     const [yS, mS, dS] = selectedIsoDate.split("-"), selM = Number(mS) - 1, selD = Number(dS), selMK = `${yS}-${mS}`, isPeriod = periodSet.has(selectedIsoDate);
     const habitsHtml = habitsData.monthKey === selMK
-      ? HABITS_LIST.map((h, hIdx) => `<label class="cal-habit-mini-item"><input type="checkbox" ${habitsData.monthDayChecks[hIdx]?.includes(selD) ? "checked" : ""} onchange="toggleHabitCalDate(${hIdx},${selD},this.checked)"><span>${h}</span></label>`).join("")
+      ? HABITS_LIST.map((h, hIdx) => {
+          const checked = Boolean(habitsData.monthDayChecks[hIdx]?.includes(selD));
+          return `<div class="cal-habit-mini-item"><span>${checked ? "☑" : "☐"}</span><span>${h}</span></div>`;
+        }).join("")
       : `<div class="cal-mood-summary">Habit tracking syncs with the current month (${habitsData.monthKey}).</div>`;
     const dayMoods = moodStore.monthKey === selMK && moodStore.days[dS]?.length ? moodStore.days[dS].join(", ") : "No mood logged for this day.";
 
     detail.innerHTML = `
       <div class="cal-detail-header"><span class="cal-selected-label">${MONTH_NAMES[selM]} ${selD}, ${yS}</span><button type="button" class="period-toggle-btn ${isPeriod ? "active" : ""}" onclick="togglePeriodForDate('${selectedIsoDate}')">${isPeriod ? "● Period day" : "○ Mark period day"}</button></div>
       <div class="cal-sub-card"><div class="cal-sub-title">Events &amp; Reminders</div><div id="calEventsWrap"></div></div>
-      <div class="cal-sub-card"><div class="cal-sub-title">Habits progress</div><div class="cal-habits-mini-list">${habitsHtml}</div></div>
+      <div class="cal-sub-card"><div class="cal-sub-title">Habits progress (from top buttons)</div><div class="cal-habits-mini-list">${habitsHtml}</div></div>
       <div class="cal-sub-card"><div class="cal-sub-title">Logged mood</div><div class="cal-mood-summary">${dayMoods}</div></div>`;
 
     const evWrap = document.getElementById("calEventsWrap");
@@ -918,7 +951,6 @@
   function setMediaStar(key, spaceKey, i, star) { const a = readStore(key, []); if (!a[i]) return; a[i].rating = a[i].rating === star ? 0 : star; writeStore(key, a); renderSpaceTabContent(spaceKey); }
   function delMediaItem(key, spaceKey, i) { const a = readStore(key, []); a.splice(i, 1); writeStore(key, a); renderSpaceTabContent(spaceKey); }
 
-  /* Init */
   (() => {
     const h = document.getElementById("autoDayHeading"), n = new Date();
     if (h) h.textContent = `Day ~${String(n.getDate()).padStart(2, "0")}-${String(n.getMonth() + 1).padStart(2, "0")}-${n.getFullYear()}~`;
