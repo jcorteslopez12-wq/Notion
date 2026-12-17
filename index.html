@@ -749,11 +749,13 @@
 
 <script>
   const DEFAULT_STATS = { water: 0, sleep: 0, food: 0, exercise: 0, joy: 0 };
+  const ACTION_DURATION_MS = 3000;
 
   // Estado de modos con temporizador manual: null | 'sleep' | 'going-out'
   let activeTimedMode = null;
   let timerSeconds = 0;
   let timerIntervalId = null;
+  let quickActionTimeoutId = null;
 
   function getHamsterStats() {
     try {
@@ -825,6 +827,30 @@
     bounceHamster();
   }
 
+  function restoreDefaultScene() {
+    if (activeTimedMode === "sleep") {
+      setStageScene({
+        src: "./hamster-sleep.png",
+        captionText: "Zz z",
+        fullActionMode: true
+      });
+      return;
+    }
+    if (activeTimedMode === "going-out") {
+      setStageScene({
+        src: "./hamster-worker.png",
+        captionText: "* out in the world *",
+        fullActionMode: true
+      });
+      return;
+    }
+    setStageScene({
+      src: "./hamster-pet.png",
+      captionText: "* Ready *",
+      fullActionMode: false
+    });
+  }
+
   function formatTimer(totalSec) {
     const mins = Math.floor(totalSec / 60);
     const secs = totalSec % 60;
@@ -863,22 +889,22 @@
     updateTimerBadge();
 
     if (resetToReadyScene) {
-      setStageScene({
-        src: "./hamster-pet.png",
-        captionText: "* Ready *",
-        fullActionMode: false
-      });
+      restoreDefaultScene();
     }
   }
 
   function toggleTimedMode(modeName) {
+    if (quickActionTimeoutId) {
+      clearTimeout(quickActionTimeoutId);
+      quickActionTimeoutId = null;
+    }
+
     // Si ya está activo este mismo modo, lo desactiva manualmente
     if (activeTimedMode === modeName) {
       stopTimedMode(true);
       return;
     }
 
-    // Si había otro modo activo, limpia el interval anterior sin borrar escena aún
     if (timerIntervalId) {
       clearInterval(timerIntervalId);
       timerIntervalId = null;
@@ -901,21 +927,9 @@
       outBtn.setAttribute("aria-pressed", String(isOut));
     }
 
-    if (modeName === "sleep") {
-      setStageScene({
-        src: "./hamster-sleep.png",
-        captionText: "Zz z",
-        fullActionMode: true
-      });
-    } else if (modeName === "going-out") {
-      setStageScene({
-        src: "./hamster-worker.png",
-        captionText: "* out in the world *",
-        fullActionMode: true
-      });
-    }
-
+    restoreDefaultScene();
     updateTimerBadge();
+
     timerIntervalId = setInterval(() => {
       timerSeconds += 1;
       updateTimerBadge();
@@ -933,6 +947,15 @@
       captionText: labelText,
       fullActionMode: true
     });
+
+    if (quickActionTimeoutId) {
+      clearTimeout(quickActionTimeoutId);
+    }
+
+    quickActionTimeoutId = setTimeout(() => {
+      quickActionTimeoutId = null;
+      restoreDefaultScene();
+    }, ACTION_DURATION_MS);
   }
 
   const toggleGameBtn = document.getElementById("toggleGameBtn");
@@ -949,6 +972,10 @@
   const resetStatsBtn = document.getElementById("resetStatsBtn");
   if (resetStatsBtn) {
     resetStatsBtn.addEventListener("click", () => {
+      if (quickActionTimeoutId) {
+        clearTimeout(quickActionTimeoutId);
+        quickActionTimeoutId = null;
+      }
       saveHamsterStats({ ...DEFAULT_STATS });
       stopTimedMode(true);
     });
