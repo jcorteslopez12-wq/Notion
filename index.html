@@ -127,7 +127,7 @@
   }
 
   /* =========================
-     SECCIÓN 2: CONTENTS + HÁMSTER
+     SECCIÓN 2: CONTENTS + GIF HÁMSTER
      ========================= */
   .contents-section {
     width: 100%;
@@ -203,12 +203,11 @@
   }
 
   .pet-preview-gif {
-    width: 62px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
     image-rendering: pixelated;
     display: block;
-    mix-blend-mode: multiply;
   }
 
   .home-btn {
@@ -401,7 +400,6 @@
     min-width: 0;
   }
 
-  /* Botones limpios sin círculo exterior, en amarillo pastel monocromático */
   .pastel-icon-btn {
     border: none;
     background: transparent;
@@ -529,7 +527,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 2: CONTENTS NO FUNCIONAL + HÁMSTER + BOTÓN HOME -->
+    <!-- SECCIÓN 2: CONTENTS NO FUNCIONAL + GIF HÁMSTER + BOTÓN HOME -->
     <section id="sec-contents" class="contents-section">
       <div class="contents-col">
         <h3 class="contents-title" contenteditable="true">•Contents☆⌒(＞。≪)</h3>
@@ -547,7 +545,12 @@
 
       <div class="pet-preview-col">
         <p class="pet-label">Take care of me!</p>
-        <img src="./hamster-pet.png" alt="Hamster" class="pet-preview-gif">
+        <img
+          src="./hamster-pet.gif"
+          alt="Hamster GIF"
+          class="pet-preview-gif"
+          onerror="this.onerror=null; this.src='./hamster-pet.png';"
+        >
         <button id="toggleGameBtn" class="home-btn" type="button">HOME</button>
       </div>
     </section>
@@ -730,7 +733,7 @@
             src="./bijou-icon.png"
             alt="Bijou angel hamster"
             class="angel-circle-img"
-            onerror="this.onerror=null; this.src='./hamster-pet.png';"
+            onerror="this.onerror=null; this.src='./hamster-pet.gif';"
           >
           <button id="resetStatsBtn" class="game-reset-btn" type="button">Reset</button>
         </div>
@@ -743,7 +746,6 @@
   const DEFAULT_STATS = { water: 0, sleep: 0, food: 0, exercise: 0, joy: 0 };
   const ACTION_DURATION_MS = 3000;
 
-  // Estado de modos con temporizador manual: null | 'sleep' | 'going-out'
   let activeTimedMode = null;
   let timerSeconds = 0;
   let timerIntervalId = null;
