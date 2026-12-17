@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress of the day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  .top-section {
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+    background: #ffffff;
+    font-family: 'Roboto Mono', monospace;
+    position: relative;
+  }
+
+  /* Franja rosada superior */
+  .top-pink-bar {
+    width: 100%;
+    height: 26px;
+    background: #f9c8de;
+  }
+
+  /* Capa superior: Recuadro Progress of the day */
+  .progress-card {
+    position: relative;
+    z-index: 2;
+    margin: 14px 16px 10px;
+    padding: 12px 14px 16px;
+    border: 1.5px solid #e6b8cc;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(217, 130, 168, 0.08);
+  }
+
+  .progress-heading {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #c87b9b;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .progress-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    align-items: center;
+  }
+
+  .p-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .p-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .p-bar-wrap {
+    flex: 1;
+    height: 11px;
+    border: 1.5px solid #e3c4d1;
+    border-radius: 999px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .p-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #f5a6c8;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .p-pct {
+    font-size: 11px;
+    color: #c87b9b;
+    font-weight: 600;
+    min-width: 26px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Capa inferior: Banner completo */
+  .top-banner-layer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    background: #ffffff;
+    line-height: 0;
+  }
+
+  .top-banner-full-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+</style>
+</head>
+<body>
+
+  <!-- SECCIÓN 1: CABECERA, PROGRESS OF THE DAY Y BANNER -->
+  <section id="sec-top-progress" class="top-section">
+    <div class="top-pink-bar"></div>
+
+    <div class="progress-card">
+      <h2 class="progress-heading">Progress of the day</h2>
+
+      <div class="progress-grid-2x2">
+        <!-- Agua -->
+        <div class="p-row">
+          <img src="./icon-water.png" alt="Water" class="p-icon">
+          <div class="p-bar-wrap">
+            <div id="p-fill-water" class="p-bar-fill"></div>
+          </div>
+          <span id="p-pct-water" class="p-pct">0%</span>
+        </div>
+
+        <!-- Comida -->
+        <div class="p-row">
+          <img src="./icon-food.png" alt="Food" class="p-icon">
+          <div class="p-bar-wrap">
+            <div id="p-fill-food" class="p-bar-fill"></div>
+          </div>
+          <span id="p-pct-food" class="p-pct">0%</span>
+        </div>
+
+        <!-- Ejercicio -->
+        <div class="p-row">
+          <img src="./icon-exercise.png" alt="Exercise" class="p-icon">
+          <div class="p-bar-wrap">
+            <div id="p-fill-exercise" class="p-bar-fill"></div>
+          </div>
+          <span id="p-pct-exercise" class="p-pct">0%</span>
+        </div>
+
+        <!-- Sueño -->
+        <div class="p-row">
+          <img src="./icon-sleep.png" alt="Sleep" class="p-icon">
+          <div class="p-bar-wrap">
+            <div id="p-fill-sleep" class="p-bar-fill"></div>
+          </div>
+          <span id="p-pct-sleep" class="p-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner completo en la capa inferior -->
+    <div class="top-banner-layer">
+      <img src="./banner-top.png" alt="Top banner" class="top-banner-full-img">
+    </div>
+  </section>
+
+<script>
+  function renderTopProgressBars() {
+    const saved = JSON.parse(localStorage.getItem("hamsterStats")) || {};
+    ["water", "food", "exercise", "sleep"].forEach((key) => {
+      const pct = Math.max(0, Math.min(100, Number(saved[key] || 0)));
+      const fillEl = document.getElementById(`p-fill-${key}`);
+      const pctEl = document.getElementById(`p-pct-${key}`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+    });
+  }
+  renderTopProgressBars();
+</script>
+</body>
+</html>
