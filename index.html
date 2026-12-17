@@ -288,6 +288,14 @@
     z-index: 1;
   }
 
+  .stage-scene-img.action-mode-img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
   @keyframes idleBreath {
     0%, 100% { transform: scale(1) translateY(0); }
     50% { transform: scale(1.02) translateY(-1.5px); }
@@ -524,7 +532,6 @@
     pointer-events: none;
   }
 
-  /* Pantalla blanca interior de ./ipod-n.png */
   .ipod-screen-overlay {
     position: absolute;
     left: 11.2%;
@@ -554,7 +561,6 @@
     font-weight: 600;
   }
 
-  /* Hotspots invisibles sobre la click wheel de ./ipod-n.png */
   .ipod-hotspot {
     position: absolute;
     background: transparent;
@@ -716,8 +722,9 @@
       <div class="pet-preview-col">
         <p class="pet-label">Take care of me!</p>
         <img
-          src="./hamster-pet.gif"
-          alt="Hamster GIF"
+          id="topHamsterGif"
+          src="./hamster-idle.gif"
+          alt="Hamster idle GIF"
           class="pet-preview-gif"
           onerror="this.onerror=null; this.src='./hamster-pet.png';"
         >
@@ -775,7 +782,7 @@
                 class="pastel-icon-btn"
                 type="button"
                 aria-label="Water"
-                onclick="addProgressStat('water', 12.5, '* Sip *')"
+                onclick="addProgressStat('water', 12.5, './hamster-drink.png', '* Sip *')"
               >
                 <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
                   <rect x="5" y="2" width="6" height="1" fill="#e5c158"/>
@@ -817,7 +824,7 @@
                 class="pastel-icon-btn"
                 type="button"
                 aria-label="Food"
-                onclick="addProgressStat('food', 25, '* Munch *')"
+                onclick="addProgressStat('food', 25, './hamster-eat.png', '* Munch *')"
               >
                 <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
                   <rect x="8" y="1" width="2" height="2" fill="#cfa634"/>
@@ -839,7 +846,7 @@
                 class="pastel-icon-btn"
                 type="button"
                 aria-label="Exercise"
-                onclick="addProgressStat('exercise', 50, '* Workout *')"
+                onclick="addProgressStat('exercise', 50, './hamster-exercise.png', '* Workout *')"
               >
                 <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
                   <rect x="2" y="5" width="2" height="6" fill="#e5c158"/>
@@ -859,7 +866,7 @@
                 class="pastel-icon-btn"
                 type="button"
                 aria-label="Joy"
-                onclick="addProgressStat('joy', 50, '* Joy *')"
+                onclick="addProgressStat('joy', 50, './hamster-joy.png', '* Joy *')"
               >
                 <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
                   <rect x="7" y="1" width="2" height="2" fill="#f2d16b"/>
@@ -903,7 +910,7 @@
             src="./bijou-icon.png"
             alt="Bijou angel hamster"
             class="angel-circle-img"
-            onerror="this.onerror=null; this.src='./hamster-pet.gif';"
+            onerror="this.onerror=null; this.src='./hamster-idle.gif';"
           >
           <button id="resetStatsBtn" class="game-reset-btn" type="button">Reset</button>
         </div>
@@ -950,7 +957,7 @@
 
 <script>
   const DEFAULT_STATS = { water: 0, sleep: 0, food: 0, exercise: 0, joy: 0 };
-  const ACTION_DURATION_MS = 3000;
+  const ACTION_DURATION_MS = 2000;
 
   let activeTimedMode = null;
   let timerSeconds = 0;
@@ -997,32 +1004,60 @@
     });
   }
 
-  function applyStageAnimationState(animType) {
+  function setStageScene({ src, captionText, isActionImage, animType }) {
     const img = document.getElementById("stageSceneImg");
-    if (!img) return;
-    img.classList.remove("action-hop", "mode-active-anim");
-    if (animType === "hop") {
-      void img.offsetWidth;
-      img.classList.add("action-hop");
-    } else if (animType === "mode") {
-      img.classList.add("mode-active-anim");
+    const tag = document.getElementById("gameStatusTag");
+
+    if (img && src) {
+      img.classList.toggle("action-mode-img", Boolean(isActionImage));
+      img.onerror = function () {
+        this.onerror = null;
+        this.classList.remove("action-mode-img");
+        this.src = "./hamster-fondo.png";
+      };
+      img.src = src;
+    }
+
+    if (tag && captionText) {
+      tag.textContent = captionText;
+    }
+
+    if (img) {
+      img.classList.remove("action-hop", "mode-active-anim");
+      if (animType === "hop") {
+        void img.offsetWidth;
+        img.classList.add("action-hop");
+      } else if (animType === "mode") {
+        img.classList.add("mode-active-anim");
+      }
     }
   }
 
   function restoreDefaultScene() {
-    const tag = document.getElementById("gameStatusTag");
     if (activeTimedMode === "sleep") {
-      if (tag) tag.textContent = "Zz z";
-      applyStageAnimationState("mode");
+      setStageScene({
+        src: "./hamster-sleep.png",
+        captionText: "Zz z",
+        isActionImage: true,
+        animType: "mode"
+      });
       return;
     }
     if (activeTimedMode === "going-out") {
-      if (tag) tag.textContent = "* out in the world *";
-      applyStageAnimationState("mode");
+      setStageScene({
+        src: "./hamster-worker.png",
+        captionText: "* out in the world *",
+        isActionImage: true,
+        animType: "mode"
+      });
       return;
     }
-    if (tag) tag.textContent = "* Ready *";
-    applyStageAnimationState("idle");
+    setStageScene({
+      src: "./hamster-fondo.png",
+      captionText: "* Ready *",
+      isActionImage: false,
+      animType: "idle"
+    });
   }
 
   function formatTimer(totalSec) {
@@ -1109,15 +1144,18 @@
     }, 1000);
   }
 
-  function addProgressStat(statKey, amount, labelText) {
+  function addProgressStat(statKey, amount, imgSrc, labelText) {
     const stats = getHamsterStats();
     const current = Number(stats[statKey] || 0);
     stats[statKey] = Math.min(100, current + amount);
     saveHamsterStats(stats);
 
-    const tag = document.getElementById("gameStatusTag");
-    if (tag && labelText) tag.textContent = labelText;
-    applyStageAnimationState("hop");
+    setStageScene({
+      src: imgSrc,
+      captionText: labelText,
+      isActionImage: true,
+      animType: "hop"
+    });
 
     if (quickActionTimeoutId) {
       clearTimeout(quickActionTimeoutId);
