@@ -103,7 +103,7 @@
     font-size: 10px;
     color: #c87b9b;
     font-weight: 600;
-    min-width: 26px;
+    min-width: 28px;
     text-align: right;
     flex-shrink: 0;
   }
@@ -131,7 +131,7 @@
      ========================= */
   .contents-section {
     width: 100%;
-    padding: 10px 12px 12px;
+    padding: 10px 12px 10px;
     background: #ffffff;
     display: flex;
     align-items: stretch;
@@ -231,41 +231,41 @@
   }
 
   /* =========================
-     SECCIÓN 3: MINIJUEGO HÁMSTER
+     SECCIÓN 3: MINIJUEGO COMPACTO
      ========================= */
   .minigame-wrap {
     display: none;
     width: calc(100% - 16px);
-    margin: 6px auto 16px;
-    padding: 10px;
-    border-radius: 16px;
+    margin: 2px auto 12px;
+    padding: 7px;
+    border-radius: 14px;
     background: #f9d5e5;
-    box-shadow: 0 3px 10px rgba(217, 130, 168, 0.14);
+    box-shadow: 0 2px 8px rgba(217, 130, 168, 0.14);
   }
 
   .minigame-wrap.open {
     display: block;
-    animation: fadePop 0.2s ease;
+    animation: fadePop 0.18s ease;
   }
 
   @keyframes fadePop {
-    from { opacity: 0; transform: translateY(-4px); }
+    from { opacity: 0; transform: translateY(-3px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   .game-top-grid {
     display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    gap: 8px;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 6px;
     align-items: stretch;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .game-stage {
     position: relative;
     width: 100%;
-    min-height: 178px;
-    border-radius: 12px;
+    height: 152px;
+    border-radius: 10px;
     background-color: #dff4ff;
     background-image: url('./game-background.png');
     background-size: cover;
@@ -274,52 +274,80 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 8px;
+    justify-content: flex-end;
+    padding: 6px 6px 8px;
     overflow: hidden;
   }
 
   .game-hamster-img {
-    width: 96px;
-    height: 96px;
+    width: 78px;
+    height: 78px;
     object-fit: contain;
     image-rendering: pixelated;
-    background: rgba(255, 255, 255, 0.78);
-    border-radius: 12px;
-    padding: 4px;
-    transition: transform 0.2s ease;
+    filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.85));
+    transition: transform 0.18s ease;
+    z-index: 1;
   }
 
   .game-hamster-img.bounce {
-    transform: translateY(-6px) scale(1.06);
+    transform: scale(1.04);
+  }
+
+  .game-stage.action-mode {
+    background-image: none !important;
+    background-color: #ffffff;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .game-stage.action-mode .game-hamster-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #ffffff;
+    filter: none;
   }
 
   .game-status-tag {
-    margin-top: 5px;
-    font-size: 9.5px;
+    position: relative;
+    z-index: 2;
+    margin-top: 3px;
+    font-size: 9px;
     font-weight: 700;
     color: #382a31;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 1px 7px;
     border-radius: 999px;
     text-align: center;
   }
 
-  .going-out-pill {
+  .game-stage.action-mode .game-status-tag {
     position: absolute;
-    top: 6px;
-    left: 6px;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .mode-timer-pill {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 3;
     display: none;
     font-size: 8.5px;
     font-weight: 700;
-    color: #9e476f;
+    color: #8f3d63;
     background: rgba(255, 245, 250, 0.95);
-    border: 1px solid #e8adc8;
+    border: 1px solid #e6a8c5;
     border-radius: 999px;
-    padding: 2px 7px;
+    padding: 1px 7px;
   }
 
-  .going-out-pill.active {
+  .mode-timer-pill.active {
     display: inline-block;
   }
 
@@ -327,21 +355,22 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 5px;
+    gap: 4px;
+    height: 152px;
   }
 
   .stat-pill-box {
+    flex: 1;
     background: #ffffff;
-    border-radius: 10px;
-    padding: 6px 9px;
+    border-radius: 8px;
+    padding: 0 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 10px;
+    gap: 4px;
+    font-size: 9.5px;
     font-weight: 600;
     color: #2e2e2e;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
   .stat-pill-val {
@@ -351,41 +380,49 @@
 
   .game-bottom-panel {
     background: #f5c6dc;
-    border-radius: 14px;
-    padding: 10px 8px 8px;
+    border-radius: 12px;
+    padding: 7px 7px 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .pixel-buttons-area {
-    flex: 1.35;
+    flex: 1.5;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
   }
 
   .pixel-btn-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    flex-wrap: nowrap;
+    gap: 5px;
     align-items: center;
+  }
+
+  .pixel-btn-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
   }
 
   .pixel-action-btn {
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 2px solid #e39ec0;
+    border: 1.8px solid #e39ec0;
     background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 2px 5px rgba(176, 92, 132, 0.14);
-    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 1px 4px rgba(176, 92, 132, 0.14);
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
   }
 
   .pixel-action-btn:active {
@@ -399,14 +436,14 @@
   }
 
   .pixel-svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     shape-rendering: crispEdges;
     display: block;
   }
 
   .pixel-btn-label {
-    font-size: 8px;
+    font-size: 7.5px;
     font-weight: 700;
     color: #8c4d69;
     text-align: center;
@@ -414,24 +451,19 @@
     white-space: nowrap;
   }
 
-  .pixel-btn-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
   .angel-badge-wrap {
-    flex: 0.75;
+    flex: 0.65;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
+    flex-shrink: 0;
   }
 
   .angel-circle-img {
-    width: 74px;
-    height: 74px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
     image-rendering: pixelated;
     border-radius: 50%;
@@ -439,13 +471,13 @@
   }
 
   .game-reset-btn {
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     border: 1px solid #dca0bc;
     background: #ffffff;
     color: #9e5677;
     font-family: 'Roboto Mono', monospace;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -466,7 +498,6 @@
         <h2 class="progress-heading">Progress of the day</h2>
 
         <div class="progress-grid-2x2">
-          <!-- Agua -->
           <div class="p-row">
             <img src="./icon-water.png" alt="Water" class="p-icon">
             <div class="p-bar-wrap">
@@ -475,7 +506,6 @@
             <span id="p-pct-water" class="p-pct">0%</span>
           </div>
 
-          <!-- Comida -->
           <div class="p-row">
             <img src="./icon-food.png" alt="Food" class="p-icon">
             <div class="p-bar-wrap">
@@ -484,7 +514,6 @@
             <span id="p-pct-food" class="p-pct">0%</span>
           </div>
 
-          <!-- Ejercicio -->
           <div class="p-row">
             <img src="./icon-exercise.png" alt="Exercise" class="p-icon">
             <div class="p-bar-wrap">
@@ -493,7 +522,6 @@
             <span id="p-pct-exercise" class="p-pct">0%</span>
           </div>
 
-          <!-- Sueño -->
           <div class="p-row">
             <img src="./icon-sleep.png" alt="Sleep" class="p-icon">
             <div class="p-bar-wrap">
@@ -532,12 +560,11 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 3: MINIJUEGO INTERACTIVO DEL HÁMSTER -->
+    <!-- SECCIÓN 3: MINIJUEGO COMPACTO DEL HÁMSTER -->
     <section id="minigame" class="minigame-wrap" aria-label="Hamster minigame">
       <div class="game-top-grid">
-        <!-- Escenario con fondo PNG + hámster de acción -->
         <div class="game-stage" id="gameStage">
-          <span id="goingOutPill" class="going-out-pill">OUT</span>
+          <span id="modeTimerPill" class="mode-timer-pill">00:00</span>
           <img
             id="gameHamsterImg"
             src="./hamster-pet.png"
@@ -548,7 +575,6 @@
           <span id="gameStatusTag" class="game-status-tag">* Ready *</span>
         </div>
 
-        <!-- Contadores laterales al estilo de tu bosquejo -->
         <div class="game-stats-col">
           <div class="stat-pill-box">
             <span>Food</span>
@@ -573,19 +599,18 @@
         </div>
       </div>
 
-      <!-- Panel inferior con botones pixelados + hámster angelito -->
       <div class="game-bottom-panel">
         <div class="pixel-buttons-area">
-          <!-- Fila 1: Water, Sleep, Food, Exercise, Joy -->
+          <!-- Fila 1: Water (8 clicks), Sleep (toggle + timer), Food (4 clicks), Exercise (2 clicks), Joy (2 clicks) -->
           <div class="pixel-btn-row">
-            <!-- 1. Water -->
+            <!-- 1. Water: 100 / 8 = 12.5% por click -->
             <div class="pixel-btn-unit">
               <button
                 id="btn-water"
                 class="pixel-action-btn"
                 type="button"
                 aria-label="Water"
-                onclick="triggerStatAction('water', 25, './hamster-drink.png', '* Sip *')"
+                onclick="addProgressStat('water', 12.5, './hamster-drink.png', '* Sip *')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="5" y="2" width="6" height="1" fill="#4f9cd9"/>
@@ -599,14 +624,15 @@
               <span class="pixel-btn-label">Water</span>
             </div>
 
-            <!-- 2. Sleep -->
+            <!-- 2. Sleep: toggle manual + temporizador -->
             <div class="pixel-btn-unit">
               <button
                 id="btn-sleep"
                 class="pixel-action-btn"
                 type="button"
                 aria-label="Sleep"
-                onclick="triggerStatAction('sleep', 25, './hamster-sleep.png', 'Zz z')"
+                aria-pressed="false"
+                onclick="toggleTimedMode('sleep')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="9" y="2" width="4" height="4" fill="#f7d547"/>
@@ -619,14 +645,14 @@
               <span class="pixel-btn-label">Sleep</span>
             </div>
 
-            <!-- 3. Food -->
+            <!-- 3. Food: 100 / 4 = 25% por click -->
             <div class="pixel-btn-unit">
               <button
                 id="btn-food"
                 class="pixel-action-btn"
                 type="button"
                 aria-label="Food"
-                onclick="triggerStatAction('food', 25, './hamster-eat.png', '* Munch *')"
+                onclick="addProgressStat('food', 25, './hamster-eat.png', '* Munch *')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="8" y="1" width="2" height="2" fill="#6b4423"/>
@@ -641,14 +667,14 @@
               <span class="pixel-btn-label">Food</span>
             </div>
 
-            <!-- 4. Exercise -->
+            <!-- 4. Exercise: 100 / 2 = 50% por click -->
             <div class="pixel-btn-unit">
               <button
                 id="btn-exercise"
                 class="pixel-action-btn"
                 type="button"
                 aria-label="Exercise"
-                onclick="triggerStatAction('exercise', 20, './hamster-exercise.png', '* Workout *')"
+                onclick="addProgressStat('exercise', 50, './hamster-exercise.png', '* Workout *')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="2" y="5" width="2" height="6" fill="#d97aa6"/>
@@ -661,14 +687,14 @@
               <span class="pixel-btn-label">Exercise</span>
             </div>
 
-            <!-- 5. Joy -->
+            <!-- 5. Joy: 100 / 2 = 50% por click -->
             <div class="pixel-btn-unit">
               <button
                 id="btn-joy"
                 class="pixel-action-btn"
                 type="button"
                 aria-label="Joy"
-                onclick="triggerStatAction('joy', 25, './hamster-joy.png', '* concentration *')"
+                onclick="addProgressStat('joy', 50, './hamster-joy.png', '* concentration *')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="7" y="1" width="2" height="2" fill="#ffd43b"/>
@@ -683,7 +709,7 @@
             </div>
           </div>
 
-          <!-- Fila 2: Going out (sin barra de progreso, toggle manual) -->
+          <!-- Fila 2: Going out (toggle manual + temporizador, sin barra de progreso) -->
           <div class="pixel-btn-row">
             <div class="pixel-btn-unit">
               <button
@@ -692,7 +718,7 @@
                 type="button"
                 aria-label="Going out"
                 aria-pressed="false"
-                onclick="toggleGoingOut()"
+                onclick="toggleTimedMode('going-out')"
               >
                 <svg class="pixel-svg" viewBox="0 0 16 16">
                   <rect x="6" y="2" width="4" height="2" fill="#6e3f25"/>
@@ -707,7 +733,6 @@
           </div>
         </div>
 
-        <!-- Hámster angelito circular de la esquina inferior derecha -->
         <div class="angel-badge-wrap">
           <img
             src="./bijou-icon.png"
@@ -724,7 +749,11 @@
 
 <script>
   const DEFAULT_STATS = { water: 0, sleep: 0, food: 0, exercise: 0, joy: 0 };
-  let isGoingOut = false;
+
+  // Estado de modos con temporizador manual: null | 'sleep' | 'going-out'
+  let activeTimedMode = null;
+  let timerSeconds = 0;
+  let timerIntervalId = null;
 
   function getHamsterStats() {
     try {
@@ -741,23 +770,28 @@
     renderGameStatPills();
   }
 
+  function formatDisplayPct(value) {
+    const clamped = Math.max(0, Math.min(100, Number(value || 0)));
+    return `${Math.round(clamped)}%`;
+  }
+
   function renderTopProgressBars() {
     const saved = getHamsterStats();
     ["water", "food", "exercise", "sleep"].forEach((key) => {
-      const pct = Math.max(0, Math.min(100, Number(saved[key] || 0)));
+      const rawPct = Math.max(0, Math.min(100, Number(saved[key] || 0)));
       const fillEl = document.getElementById(`p-fill-${key}`);
       const pctEl = document.getElementById(`p-pct-${key}`);
-      if (fillEl) fillEl.style.width = `${pct}%`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${rawPct}%`;
+      if (pctEl) pctEl.textContent = formatDisplayPct(rawPct);
     });
   }
 
   function renderGameStatPills() {
     const saved = getHamsterStats();
     ["food", "sleep", "exercise", "water", "joy"].forEach((key) => {
-      const pct = Math.max(0, Math.min(100, Number(saved[key] || 0)));
+      const rawPct = Math.max(0, Math.min(100, Number(saved[key] || 0)));
       const el = document.getElementById(`stat-${key}`);
-      if (el) el.textContent = `${pct}%`;
+      if (el) el.textContent = formatDisplayPct(rawPct);
     });
   }
 
@@ -767,12 +801,17 @@
     img.classList.remove("bounce");
     void img.offsetWidth;
     img.classList.add("bounce");
-    setTimeout(() => img.classList.remove("bounce"), 260);
+    setTimeout(() => img.classList.remove("bounce"), 220);
   }
 
-  function setStageHamster(src, captionText) {
+  function setStageScene({ src, captionText, fullActionMode }) {
+    const stage = document.getElementById("gameStage");
     const img = document.getElementById("gameHamsterImg");
     const tag = document.getElementById("gameStatusTag");
+
+    if (stage) {
+      stage.classList.toggle("action-mode", Boolean(fullActionMode));
+    }
     if (img && src) {
       img.onerror = function () {
         this.onerror = null;
@@ -786,31 +825,114 @@
     bounceHamster();
   }
 
-  function triggerStatAction(statKey, amount, imgSrc, labelText) {
-    const stats = getHamsterStats();
-    stats[statKey] = Math.min(100, Number(stats[statKey] || 0) + amount);
-    saveHamsterStats(stats);
-    setStageHamster(imgSrc, labelText);
+  function formatTimer(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
-  function toggleGoingOut() {
-    const btn = document.getElementById("btn-going-out");
-    const pill = document.getElementById("goingOutPill");
-    isGoingOut = !isGoingOut;
+  function updateTimerBadge() {
+    const pill = document.getElementById("modeTimerPill");
+    if (!pill) return;
+    if (!activeTimedMode) {
+      pill.classList.remove("active");
+      pill.textContent = "00:00";
+      return;
+    }
+    const prefix = activeTimedMode === "sleep" ? "SLEEP" : "OUT";
+    pill.textContent = `${prefix} ${formatTimer(timerSeconds)}`;
+    pill.classList.add("active");
+  }
 
-    if (btn) {
-      btn.classList.toggle("toggled-on", isGoingOut);
-      btn.setAttribute("aria-pressed", String(isGoingOut));
+  function stopTimedMode(resetToReadyScene = true) {
+    if (timerIntervalId) {
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
     }
-    if (pill) {
-      pill.classList.toggle("active", isGoingOut);
+    activeTimedMode = null;
+    timerSeconds = 0;
+
+    ["btn-sleep", "btn-going-out"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.classList.remove("toggled-on");
+        btn.setAttribute("aria-pressed", "false");
+      }
+    });
+
+    updateTimerBadge();
+
+    if (resetToReadyScene) {
+      setStageScene({
+        src: "./hamster-pet.png",
+        captionText: "* Ready *",
+        fullActionMode: false
+      });
+    }
+  }
+
+  function toggleTimedMode(modeName) {
+    // Si ya está activo este mismo modo, lo desactiva manualmente
+    if (activeTimedMode === modeName) {
+      stopTimedMode(true);
+      return;
     }
 
-    if (isGoingOut) {
-      setStageHamster("./hamster-worker.png", "* out in the world *");
-    } else {
-      setStageHamster("./hamster-pet.png", "* Back home *");
+    // Si había otro modo activo, limpia el interval anterior sin borrar escena aún
+    if (timerIntervalId) {
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
     }
+
+    activeTimedMode = modeName;
+    timerSeconds = 0;
+
+    const sleepBtn = document.getElementById("btn-sleep");
+    const outBtn = document.getElementById("btn-going-out");
+
+    if (sleepBtn) {
+      const isSleep = modeName === "sleep";
+      sleepBtn.classList.toggle("toggled-on", isSleep);
+      sleepBtn.setAttribute("aria-pressed", String(isSleep));
+    }
+    if (outBtn) {
+      const isOut = modeName === "going-out";
+      outBtn.classList.toggle("toggled-on", isOut);
+      outBtn.setAttribute("aria-pressed", String(isOut));
+    }
+
+    if (modeName === "sleep") {
+      setStageScene({
+        src: "./hamster-sleep.png",
+        captionText: "Zz z",
+        fullActionMode: true
+      });
+    } else if (modeName === "going-out") {
+      setStageScene({
+        src: "./hamster-worker.png",
+        captionText: "* out in the world *",
+        fullActionMode: true
+      });
+    }
+
+    updateTimerBadge();
+    timerIntervalId = setInterval(() => {
+      timerSeconds += 1;
+      updateTimerBadge();
+    }, 1000);
+  }
+
+  function addProgressStat(statKey, amount, imgSrc, labelText) {
+    const stats = getHamsterStats();
+    const current = Number(stats[statKey] || 0);
+    stats[statKey] = Math.min(100, current + amount);
+    saveHamsterStats(stats);
+
+    setStageScene({
+      src: imgSrc,
+      captionText: labelText,
+      fullActionMode: true
+    });
   }
 
   const toggleGameBtn = document.getElementById("toggleGameBtn");
@@ -828,15 +950,7 @@
   if (resetStatsBtn) {
     resetStatsBtn.addEventListener("click", () => {
       saveHamsterStats({ ...DEFAULT_STATS });
-      isGoingOut = false;
-      const goingBtn = document.getElementById("btn-going-out");
-      const pill = document.getElementById("goingOutPill");
-      if (goingBtn) {
-        goingBtn.classList.remove("toggled-on");
-        goingBtn.setAttribute("aria-pressed", "false");
-      }
-      if (pill) pill.classList.remove("active");
-      setStageHamster("./hamster-pet.png", "* Ready *");
+      stopTimedMode(true);
     });
   }
 
