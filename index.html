@@ -22,7 +22,7 @@
     max-width: 480px;
     margin: 0 auto;
     background: #ffffff;
-    padding-bottom: 16px;
+    padding-bottom: 22px;
   }
 
   /* =========================
@@ -574,41 +574,11 @@
     border-radius: 999px;
   }
 
-  .hs-menu {
-    left: 66%;
-    top: 16%;
-    width: 16%;
-    height: 16%;
-  }
-
-  .hs-prev {
-    left: 58.5%;
-    top: 41%;
-    width: 11%;
-    height: 18%;
-  }
-
-  .hs-next {
-    left: 81.5%;
-    top: 41%;
-    width: 11%;
-    height: 18%;
-  }
-
-  .hs-play {
-    left: 68%;
-    top: 66%;
-    width: 12%;
-    height: 17%;
-  }
-
-  .hs-center {
-    left: 69.5%;
-    top: 41.5%;
-    width: 9%;
-    height: 17%;
-    border-radius: 50%;
-  }
+  .hs-menu { left: 66%; top: 16%; width: 16%; height: 16%; }
+  .hs-prev { left: 58.5%; top: 41%; width: 11%; height: 18%; }
+  .hs-next { left: 81.5%; top: 41%; width: 11%; height: 18%; }
+  .hs-play { left: 68%; top: 66%; width: 12%; height: 17%; }
+  .hs-center { left: 69.5%; top: 41.5%; width: 9%; height: 17%; border-radius: 50%; }
 
   .ipod-url-bar {
     display: none;
@@ -620,9 +590,7 @@
     padding: 3px 4px 3px 9px;
   }
 
-  .ipod-url-bar.open {
-    display: flex;
-  }
+  .ipod-url-bar.open { display: flex; }
 
   .ipod-url-input {
     flex: 1;
@@ -648,8 +616,405 @@
     flex-shrink: 0;
   }
 
-  .ipod-url-save:active {
-    transform: scale(0.95);
+  /* =========================
+     SECCIÓN 5: DAY CARDS (6 PNGs) + PESTAÑA INTERNA
+     ========================= */
+  .day-cards-section {
+    width: calc(100% - 20px);
+    margin: 10px auto 0;
+    padding: 12px 12px 14px;
+    border-radius: 18px;
+    background: #fbe3ee;
+  }
+
+  .day-cards-header {
+    font-size: clamp(13px, 3.8vw, 15px);
+    font-weight: 700;
+    color: #7a7378;
+    margin-bottom: 10px;
+    letter-spacing: 0.2px;
+    outline: none;
+  }
+
+  .day-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .day-tile-btn {
+    border: 1.5px solid #f2c8dc;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(214, 128, 168, 0.08);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .day-tile-btn:hover {
+    transform: translateY(-2px);
+    border-color: #e69ec0;
+  }
+
+  .day-tile-btn:active,
+  .day-tile-btn.active-tab {
+    transform: scale(0.97);
+    border-color: #e87da8;
+    background: #fff7fb;
+  }
+
+  .day-tile-img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .day-tile-label {
+    font-size: clamp(10px, 2.9vw, 11.5px);
+    font-weight: 700;
+    color: #f39ec2;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .day-tab-drawer {
+    display: none;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1.5px solid #e9b4cc;
+    border-radius: 16px;
+    padding: 11px;
+    box-shadow: 0 3px 10px rgba(204, 114, 156, 0.12);
+  }
+
+  .day-tab-drawer.open {
+    display: block;
+    animation: fadePop 0.16s ease;
+  }
+
+  .day-tab-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px dashed #f3cbe0;
+  }
+
+  .day-tab-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #c96894;
+  }
+
+  .day-tab-close {
+    border: 1.5px solid #e8b8ce;
+    background: #fff4f9;
+    color: #9e4c72;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+
+  .mini-add-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .mini-input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1.5px solid #e7b8ce;
+    background: #fffbfd;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: #33272d;
+    outline: none;
+  }
+
+  .mini-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1.5px solid #e29ec0;
+    background: #fff4bd;
+    color: #7d4a62;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mini-btn.pink {
+    background: #fce0ed;
+    color: #96446a;
+  }
+
+  .todo-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .todo-item-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff9fc;
+    border: 1px solid #f4d3e3;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+
+  .todo-item-row input[type="checkbox"] {
+    accent-color: #e87da8;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .todo-text-edit {
+    flex: 1;
+    min-width: 0;
+    color: #382a31;
+    outline: none;
+    word-break: break-word;
+  }
+
+  .todo-text-edit.done {
+    text-decoration: line-through;
+    color: #a88d9b;
+  }
+
+  .del-item-btn {
+    border: none;
+    background: transparent;
+    color: #c4789b;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 3px;
+  }
+
+  .monthly-summary-box {
+    background: #fff8d6;
+    border: 1.5px solid #eedc8c;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 9px;
+  }
+
+  .monthly-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #8c5c72;
+    margin-bottom: 5px;
+  }
+
+  .monthly-bar-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e6d17a;
+    overflow: hidden;
+  }
+
+  .monthly-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #f5a6c8;
+    transition: width 0.25s ease;
+  }
+
+  .table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #f0c7db;
+  }
+
+  .planner-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+    background: #ffffff;
+  }
+
+  .planner-table th,
+  .planner-table td {
+    border: 1px solid #f3d2e2;
+    padding: 5px 4px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .planner-table th {
+    background: #fff2f8;
+    color: #9e4c72;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .habit-name-cell {
+    text-align: left !important;
+    color: #5a3c4a;
+    font-weight: 600;
+    min-width: 118px;
+    padding-left: 6px !important;
+  }
+
+  .habit-check {
+    accent-color: #e87da8;
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+  }
+
+  .meal-edit-cell,
+  .ex-link-cell {
+    min-width: 108px;
+    color: #382a31;
+    outline: none;
+    text-align: left !important;
+    word-break: break-all;
+  }
+
+  .meal-day-cell {
+    background: #fffaf2;
+    font-weight: 700;
+    color: #8f5c73;
+    white-space: nowrap;
+  }
+
+  .ex-open-link {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #fff4bd;
+    color: #7d4a62;
+    font-size: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ex-open-link.empty {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .shopping-two-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .shop-col-card {
+    background: #fff9fc;
+    border: 1.5px solid #f2c8dc;
+    border-radius: 12px;
+    padding: 8px;
+  }
+
+  .shop-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b85884;
+    margin-bottom: 6px;
+  }
+
+  /* Mood tracker + Journal */
+  .mood-grid-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .mood-chip {
+    border: 1.5px solid #ebb8cf;
+    background: #ffffff;
+    color: #8c4d69;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+
+  .mood-chip.selected {
+    background: #fff4bd;
+    border-color: #dfb94c;
+    color: #5c3f4d;
+  }
+
+  .mood-history-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 8.5px;
+    color: #7d5869;
+  }
+
+  .mood-day-pill {
+    background: #fff7fb;
+    border: 1px solid #f0c7db;
+    border-radius: 999px;
+    padding: 2px 6px;
+  }
+
+  .journal-box {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1.5px dashed #f2c8dc;
+  }
+
+  .journal-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c96894;
+    margin-bottom: 6px;
+  }
+
+  .journal-textarea {
+    width: 100%;
+    min-height: 82px;
+    padding: 8px 9px;
+    border-radius: 12px;
+    border: 1.5px solid #e7b8ce;
+    background: #fffbfd;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    line-height: 1.45;
+    color: #33272d;
+    resize: vertical;
+    outline: none;
   }
 </style>
 </head>
@@ -773,9 +1138,7 @@
 
       <div class="game-bottom-panel">
         <div class="pastel-buttons-area">
-          <!-- Fila 1: Water (8 clicks), Sleep (toggle + timer), Food (4 clicks), Exercise (2 clicks), Joy (2 clicks) -->
           <div class="pastel-btn-row">
-            <!-- 1. Water: 100 / 8 = 12.5% por click -->
             <div class="pastel-btn-unit">
               <button
                 id="btn-water"
@@ -796,7 +1159,6 @@
               <span class="pastel-btn-label">Water</span>
             </div>
 
-            <!-- 2. Sleep: toggle manual + temporizador -->
             <div class="pastel-btn-unit">
               <button
                 id="btn-sleep"
@@ -817,7 +1179,6 @@
               <span class="pastel-btn-label">Sleep</span>
             </div>
 
-            <!-- 3. Food: 100 / 4 = 25% por click -->
             <div class="pastel-btn-unit">
               <button
                 id="btn-food"
@@ -839,7 +1200,6 @@
               <span class="pastel-btn-label">Food</span>
             </div>
 
-            <!-- 4. Exercise: 100 / 2 = 50% por click -->
             <div class="pastel-btn-unit">
               <button
                 id="btn-exercise"
@@ -859,7 +1219,6 @@
               <span class="pastel-btn-label">Exercise</span>
             </div>
 
-            <!-- 5. Joy: 100 / 2 = 50% por click -->
             <div class="pastel-btn-unit">
               <button
                 id="btn-joy"
@@ -881,7 +1240,6 @@
             </div>
           </div>
 
-          <!-- Fila 2: Going out (toggle manual + temporizador, sin barra de progreso) -->
           <div class="pastel-btn-row">
             <div class="pastel-btn-unit">
               <button
@@ -923,11 +1281,7 @@
         <h2 class="music-station-title">Music<br>station</h2>
 
         <div class="ipod-device-wrap">
-          <img
-            src="./ipod-n.png"
-            alt="iPod Nano"
-            class="ipod-base-img"
-          >
+          <img src="./ipod-n.png" alt="iPod Nano" class="ipod-base-img">
 
           <div id="ipodScreen" class="ipod-screen-overlay">
             <div class="ipod-screen-placeholder">Toca MENU para pegar URL</div>
@@ -950,6 +1304,52 @@
           aria-label="URL de música"
         >
         <button id="ipodSaveUrlBtn" class="ipod-url-save" type="button">Set</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: BOTONES CON IMÁGENES PNG DEL DÍA + PESTAÑA INTERNA -->
+    <section id="sec-day-cards" class="day-cards-section" aria-label="Day shortcuts">
+      <h2 id="autoDayHeading" class="day-cards-header" contenteditable="true">Day ~17-12-2026~</h2>
+
+      <div class="day-cards-grid">
+        <button type="button" class="day-tile-btn" data-tab="do-it" onclick="openDayTab('do-it', this)">
+          <img src="./do-it.png" alt="Do it!" class="day-tile-img">
+          <span class="day-tile-label">Do it!</span>
+        </button>
+
+        <button type="button" class="day-tile-btn" data-tab="habits" onclick="openDayTab('habits', this)">
+          <img src="./habits.png" alt="Habits" class="day-tile-img">
+          <span class="day-tile-label">Habits</span>
+        </button>
+
+        <button type="button" class="day-tile-btn" data-tab="mood" onclick="openDayTab('mood', this)">
+          <img src="./mood.png" alt="Mood" class="day-tile-img">
+          <span class="day-tile-label">Mood</span>
+        </button>
+
+        <button type="button" class="day-tile-btn" data-tab="meal" onclick="openDayTab('meal', this)">
+          <img src="./meal.png" alt="Meal plan" class="day-tile-img">
+          <span class="day-tile-label">Meal plan</span>
+        </button>
+
+        <button type="button" class="day-tile-btn" data-tab="exercises" onclick="openDayTab('exercises', this)">
+          <img src="./exercises.png" alt="Exercises" class="day-tile-img">
+          <span class="day-tile-label">Exercises</span>
+        </button>
+
+        <button type="button" class="day-tile-btn" data-tab="shopping" onclick="openDayTab('shopping', this)">
+          <img src="./shopping.png" alt="Shopping" class="day-tile-img">
+          <span class="day-tile-label">Shopping</span>
+        </button>
+      </div>
+
+      <!-- Pestaña interna abierta sin salir de la página -->
+      <div id="dayTabDrawer" class="day-tab-drawer" aria-live="polite">
+        <div class="day-tab-topbar">
+          <span id="dayTabTitle" class="day-tab-title">Do it!</span>
+          <button type="button" class="day-tab-close" onclick="closeDayTab()">✕ Cerrar</button>
+        </div>
+        <div id="dayTabBody"></div>
       </div>
     </section>
 
@@ -1281,9 +1681,7 @@
     if (!ipodUrlBar) return;
     const next = typeof forceOpen === "boolean" ? forceOpen : !ipodUrlBar.classList.contains("open");
     ipodUrlBar.classList.toggle("open", next);
-    if (next && ipodUrlInput) {
-      ipodUrlInput.focus();
-    }
+    if (next && ipodUrlInput) ipodUrlInput.focus();
   }
 
   document.getElementById("ipodMenuBtn")?.addEventListener("click", () => toggleUrlEditor());
@@ -1291,11 +1689,8 @@
 
   document.getElementById("ipodPlayBtn")?.addEventListener("click", () => {
     const val = (ipodUrlInput && ipodUrlInput.value) || getInitialMusicUrl();
-    if (val) {
-      renderIpodScreen(val, true);
-    } else {
-      toggleUrlEditor(true);
-    }
+    if (val) renderIpodScreen(val, true);
+    else toggleUrlEditor(true);
   });
 
   document.getElementById("ipodPrevBtn")?.addEventListener("click", () => {
@@ -1309,16 +1704,587 @@
   });
 
   ipodSaveUrlBtn?.addEventListener("click", () => {
-    const val = ipodUrlInput ? ipodUrlInput.value : "";
-    renderIpodScreen(val, true);
+    renderIpodScreen(ipodUrlInput ? ipodUrlInput.value : "", true);
   });
 
   ipodUrlInput?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      renderIpodScreen(e.target.value, true);
-    }
+    if (e.key === "Enter") renderIpodScreen(e.target.value, true);
   });
 
+  /* =========================
+     SECCIÓN 5: FECHA AUTO + PESTAÑAS INTERNAS
+     ========================= */
+  function setAutomaticDayHeading() {
+    const heading = document.getElementById("autoDayHeading");
+    if (!heading) return;
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = now.getFullYear();
+    heading.textContent = `Day ~${dd}-${mm}-${yyyy}~`;
+  }
+
+  const HABITS_LIST = [
+    "♡Drink 2lts of water~",
+    "♡Exercise~",
+    "♡Wake up (05:00-06:00)~",
+    "♡Study 30 mins~",
+    "♡Hobby time~"
+  ];
+
+  const WEEK_DAYS_SHORT = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  const WEEK_DAYS_FULL = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  const MEAL_COLS = ["Desayuno", "snack", "almuerzo", "once", "cena"];
+
+  const ROUTINE_EXERCISES_DEFAULT = [
+    { name: "Caminata rápida / trote ligero", done: false, link: "" },
+    { name: "Fuerza: abdomen y core", done: false, link: "" },
+    { name: "Fuerza: piernas y glúteos", done: false, link: "" },
+    { name: "Fuerza: espalda y brazos", done: false, link: "" },
+    { name: "Baile ligero", done: false, link: "" },
+    { name: "Estiramientos suaves de yoga", done: false, link: "" }
+  ];
+
+  const STORAGE_KEYS = {
+    doIt: "y2k_do_it_v1",
+    habits: "y2k_habits_monthly_v1",
+    meal: "y2k_meal_plan_v1",
+    shopHave: "y2k_shop_have_v1",
+    shopNeed: "y2k_shop_need_v1",
+    mood: "y2k_mood_tracker_v2",
+    exercises: "y2k_routine_exercises_v2"
+  };
+
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function getMonthKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function getDaysInCurrentMonth() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  }
+
+  let currentOpenTab = null;
+
+  function openDayTab(tabName, btnEl) {
+    const drawer = document.getElementById("dayTabDrawer");
+    const titleEl = document.getElementById("dayTabTitle");
+    if (!drawer || !titleEl) return;
+
+    if (currentOpenTab === tabName && drawer.classList.contains("open")) {
+      closeDayTab();
+      return;
+    }
+
+    currentOpenTab = tabName;
+    document.querySelectorAll(".day-tile-btn").forEach((b) => {
+      b.classList.toggle("active-tab", b === btnEl || b.dataset.tab === tabName);
+    });
+
+    const labels = {
+      "do-it": "Do it! — Checklist por hacer",
+      habits: "Habits — Semanal & Progreso mensual",
+      mood: "Mood tracker & Journal",
+      meal: "Meal plan — Menú semanal",
+      exercises: "Exercises — Links de tu rutina",
+      shopping: "Shopping — Have & Need"
+    };
+
+    titleEl.textContent = labels[tabName] || tabName;
+    drawer.classList.add("open");
+    renderDayTabContent(tabName);
+  }
+
+  function closeDayTab() {
+    currentOpenTab = null;
+    document.getElementById("dayTabDrawer")?.classList.remove("open");
+    document.querySelectorAll(".day-tile-btn").forEach((b) => b.classList.remove("active-tab"));
+  }
+
+  function renderDayTabContent(tabName) {
+    const body = document.getElementById("dayTabBody");
+    if (!body) return;
+
+    if (tabName === "do-it") renderDoItTab(body);
+    else if (tabName === "habits") renderHabitsTab(body);
+    else if (tabName === "meal") renderMealTab(body);
+    else if (tabName === "shopping") renderShoppingTab(body);
+    else if (tabName === "mood") renderMoodAndJournalTab(body);
+    else if (tabName === "exercises") renderExercisesTab(body);
+  }
+
+  /* 1. DO IT! */
+  function renderDoItTab(body) {
+    const items = readStore(STORAGE_KEYS.doIt, [
+      { id: 1, text: "Revisar pendientes de hoy", done: false }
+    ]);
+
+    body.innerHTML = `
+      <div class="mini-add-row">
+        <input id="doItInput" class="mini-input" type="text" placeholder="Nueva tarea por hacer...">
+        <button id="doItAddBtn" class="mini-btn" type="button">+ Añadir</button>
+      </div>
+      <div id="doItList" class="todo-list-box"></div>
+    `;
+
+    const listEl = document.getElementById("doItList");
+    items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "todo-item-row";
+
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = Boolean(item.done);
+      chk.addEventListener("change", () => {
+        items[idx].done = chk.checked;
+        writeStore(STORAGE_KEYS.doIt, items);
+        renderDoItTab(body);
+      });
+
+      const txt = document.createElement("div");
+      txt.className = `todo-text-edit ${item.done ? "done" : ""}`;
+      txt.contentEditable = "true";
+      txt.textContent = item.text;
+      txt.addEventListener("input", () => {
+        items[idx].text = txt.textContent;
+        writeStore(STORAGE_KEYS.doIt, items);
+      });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del-item-btn";
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        items.splice(idx, 1);
+        writeStore(STORAGE_KEYS.doIt, items);
+        renderDoItTab(body);
+      });
+
+      row.append(chk, txt, del);
+      listEl.appendChild(row);
+    });
+
+    const addAction = () => {
+      const inp = document.getElementById("doItInput");
+      const val = (inp?.value || "").trim();
+      if (!val) return;
+      items.push({ id: Date.now(), text: val, done: false });
+      writeStore(STORAGE_KEYS.doIt, items);
+      renderDoItTab(body);
+    };
+
+    document.getElementById("doItAddBtn")?.addEventListener("click", addAction);
+    document.getElementById("doItInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addAction();
+    });
+  }
+
+  /* 2. HABITS */
+  function getHabitsData() {
+    const monthKey = getMonthKey();
+    const stored = readStore(STORAGE_KEYS.habits, null);
+    if (stored && stored.monthKey === monthKey && Array.isArray(stored.weekDaysChecked)) {
+      return stored;
+    }
+    return {
+      monthKey,
+      weekDaysChecked: HABITS_LIST.map(() => Array(7).fill(false)),
+      monthDayChecks: HABITS_LIST.map(() => [])
+    };
+  }
+
+  function renderHabitsTab(body) {
+    const data = getHabitsData();
+    const totalMonthDays = getDaysInCurrentMonth();
+    const maxPossibleMonthMarks = HABITS_LIST.length * totalMonthDays;
+    const totalMonthMarks = data.monthDayChecks.reduce((acc, arr) => acc + (arr?.length || 0), 0);
+    const monthlyPct = maxPossibleMonthMarks > 0
+      ? Math.round((totalMonthMarks / maxPossibleMonthMarks) * 100)
+      : 0;
+
+    let rowsHtml = "";
+    HABITS_LIST.forEach((habitName, hIdx) => {
+      const monthCount = (data.monthDayChecks[hIdx] || []).length;
+      const habitMonthPct = Math.round((monthCount / totalMonthDays) * 100);
+
+      let dayCells = "";
+      for (let d = 0; d < 7; d++) {
+        const checked = Boolean(data.weekDaysChecked[hIdx]?.[d]);
+        dayCells += `
+          <td>
+            <input
+              type="checkbox"
+              class="habit-check"
+              ${checked ? "checked" : ""}
+              onchange="toggleHabitWeekDay(${hIdx}, ${d}, this.checked)"
+            >
+          </td>
+        `;
+      }
+
+      rowsHtml += `
+        <tr>
+          <td class="habit-name-cell">${habitName} <span style="color:#c96894;font-size:8px;">(${habitMonthPct}%)</span></td>
+          ${dayCells}
+        </tr>
+      `;
+    });
+
+    body.innerHTML = `
+      <div class="monthly-summary-box">
+        <div class="monthly-summary-top">
+          <span>Progreso mensual (${data.monthKey})</span>
+          <span>${monthlyPct}% (${totalMonthMarks}/${maxPossibleMonthMarks})</span>
+        </div>
+        <div class="monthly-bar-track">
+          <div class="monthly-bar-fill" style="width:${monthlyPct}%"></div>
+        </div>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="planner-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-left:6px;">Hábito</th>
+              ${WEEK_DAYS_SHORT.map((d) => `<th>${d}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function toggleHabitWeekDay(hIdx, dIdx, isChecked) {
+    const data = getHabitsData();
+    const dayOfMonth = new Date().getDate();
+    data.weekDaysChecked[hIdx][dIdx] = isChecked;
+
+    const setDays = new Set(data.monthDayChecks[hIdx] || []);
+    if (isChecked) setDays.add(dayOfMonth);
+    else setDays.delete(dayOfMonth);
+    data.monthDayChecks[hIdx] = Array.from(setDays);
+
+    writeStore(STORAGE_KEYS.habits, data);
+    if (currentOpenTab === "habits") renderDayTabContent("habits");
+  }
+
+  /* 3. MEAL PLAN */
+  function renderMealTab(body) {
+    const defaultMeals = WEEK_DAYS_FULL.map((day) => ({
+      day, desayuno: "", snack: "", almuerzo: "", once: "", cena: ""
+    }));
+    const meals = readStore(STORAGE_KEYS.meal, defaultMeals);
+
+    const rowsHtml = meals.map((row, rIdx) => `
+      <tr>
+        <td class="meal-day-cell">${row.day}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'desayuno', this.textContent)">${row.desayuno || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'snack', this.textContent)">${row.snack || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'almuerzo', this.textContent)">${row.almuerzo || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'once', this.textContent)">${row.once || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'cena', this.textContent)">${row.cena || ""}</td>
+      </tr>
+    `).join("");
+
+    body.innerHTML = `
+      <div class="table-scroll-wrap">
+        <table class="planner-table">
+          <thead>
+            <tr>
+              <th>Día</th>
+              ${MEAL_COLS.map((c) => `<th>${c}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function updateMealCell(rIdx, field, text) {
+    const defaultMeals = WEEK_DAYS_FULL.map((day) => ({
+      day, desayuno: "", snack: "", almuerzo: "", once: "", cena: ""
+    }));
+    const meals = readStore(STORAGE_KEYS.meal, defaultMeals);
+    if (meals[rIdx]) {
+      meals[rIdx][field] = text;
+      writeStore(STORAGE_KEYS.meal, meals);
+    }
+  }
+
+  /* 4. SHOPPING */
+  function renderShoppingTab(body) {
+    const haveItems = readStore(STORAGE_KEYS.shopHave, []);
+    const needItems = readStore(STORAGE_KEYS.shopNeed, []);
+
+    body.innerHTML = `
+      <div class="shopping-two-cols">
+        <div class="shop-col-card">
+          <div class="shop-col-title">Have ✓</div>
+          <div class="mini-add-row">
+            <input id="haveInput" class="mini-input" type="text" placeholder="Ya tengo...">
+            <button id="haveAddBtn" class="mini-btn" type="button">+ Have</button>
+          </div>
+          <div id="haveList" class="todo-list-box"></div>
+        </div>
+
+        <div class="shop-col-card">
+          <div class="shop-col-title">Need ☆</div>
+          <div class="mini-add-row">
+            <input id="needInput" class="mini-input" type="text" placeholder="Necesito comprar...">
+            <button id="needAddBtn" class="mini-btn pink" type="button">+ Need</button>
+          </div>
+          <div id="needList" class="todo-list-box"></div>
+        </div>
+      </div>
+    `;
+
+    const buildList = (arr, storageKey, containerId, inputId, btnId) => {
+      const container = document.getElementById(containerId);
+      arr.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "todo-item-row";
+
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = Boolean(it.done);
+        chk.addEventListener("change", () => {
+          arr[idx].done = chk.checked;
+          writeStore(storageKey, arr);
+          renderShoppingTab(body);
+        });
+
+        const txt = document.createElement("div");
+        txt.className = `todo-text-edit ${it.done ? "done" : ""}`;
+        txt.contentEditable = "true";
+        txt.textContent = it.text;
+        txt.addEventListener("input", () => {
+          arr[idx].text = txt.textContent;
+          writeStore(storageKey, arr);
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del-item-btn";
+        del.textContent = "✕";
+        del.addEventListener("click", () => {
+          arr.splice(idx, 1);
+          writeStore(storageKey, arr);
+          renderShoppingTab(body);
+        });
+
+        row.append(chk, txt, del);
+        container.appendChild(row);
+      });
+
+      const addFn = () => {
+        const inp = document.getElementById(inputId);
+        const val = (inp?.value || "").trim();
+        if (!val) return;
+        arr.push({ id: Date.now() + Math.random(), text: val, done: false });
+        writeStore(storageKey, arr);
+        renderShoppingTab(body);
+      };
+
+      document.getElementById(btnId)?.addEventListener("click", addFn);
+      document.getElementById(inputId)?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addFn();
+      });
+    };
+
+    buildList(haveItems, STORAGE_KEYS.shopHave, "haveList", "haveInput", "haveAddBtn");
+    buildList(needItems, STORAGE_KEYS.shopNeed, "needList", "needInput", "needAddBtn");
+  }
+
+  /* 5. MOOD TRACKER SENCILLO + JOURNAL */
+  function getMoodStore() {
+    const monthKey = getMonthKey();
+    const stored = readStore(STORAGE_KEYS.mood, null);
+    if (stored && stored.monthKey === monthKey) {
+      return {
+        monthKey,
+        days: stored.days || {},
+        journal: stored.journal || ""
+      };
+    }
+    return {
+      monthKey,
+      days: {},
+      journal: ""
+    };
+  }
+
+  function renderMoodAndJournalTab(body) {
+    const moods = ["♡ Feliz", "☆ Tranquila", "♪ Musical", "☁ Cansada", "✿ Enfocada"];
+    const store = getMoodStore();
+    const todayKey = String(new Date().getDate()).padStart(2, "0");
+    const totalDaysInMonth = getDaysInCurrentMonth();
+    const selectedToday = store.days[todayKey] || "";
+    const loggedCount = Object.keys(store.days).length;
+    const moodPct = Math.round((loggedCount / totalDaysInMonth) * 100);
+
+    const historyPills = Object.entries(store.days)
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .map(([d, m]) => `<span class="mood-day-pill">Día ${d}: ${m}</span>`)
+      .join("");
+
+    body.innerHTML = `
+      <div class="monthly-summary-box">
+        <div class="monthly-summary-top">
+          <span>Mood tracker (${store.monthKey})</span>
+          <span>${loggedCount}/${totalDaysInMonth} días (${moodPct}%)</span>
+        </div>
+        <div class="monthly-bar-track">
+          <div class="monthly-bar-fill" style="width:${moodPct}%"></div>
+        </div>
+        ${historyPills ? `<div class="mood-history-strip">${historyPills}</div>` : ""}
+      </div>
+
+      <div class="mood-grid-pills">
+        ${moods.map((m) => `
+          <button
+            type="button"
+            class="mood-chip ${selectedToday === m ? "selected" : ""}"
+            onclick="setTodayMood('${m}')"
+          >${m}</button>
+        `).join("")}
+      </div>
+
+      <div class="journal-box">
+        <div class="journal-title">Journal</div>
+        <textarea
+          id="dayJournalArea"
+          class="journal-textarea"
+          placeholder="Escribe tus pensamientos o reflexiones de hoy..."
+        >${store.journal || ""}</textarea>
+      </div>
+    `;
+
+    document.getElementById("dayJournalArea")?.addEventListener("input", (e) => {
+      const current = getMoodStore();
+      current.journal = e.target.value;
+      writeStore(STORAGE_KEYS.mood, current);
+    });
+  }
+
+  function setTodayMood(moodLabel) {
+    const store = getMoodStore();
+    const todayKey = String(new Date().getDate()).padStart(2, "0");
+    if (store.days[todayKey] === moodLabel) {
+      delete store.days[todayKey];
+    } else {
+      store.days[todayKey] = moodLabel;
+    }
+    writeStore(STORAGE_KEYS.mood, store);
+    if (currentOpenTab === "mood") renderDayTabContent("mood");
+  }
+
+  /* 6. EXERCISES (TABLA CON LINKS SEGÚN TU RUTINA) */
+  function normalizeExerciseUrl(raw) {
+    const trimmed = (raw || "").trim();
+    if (!trimmed) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (trimmed.includes(".")) return `https://${trimmed}`;
+    return "";
+  }
+
+  function renderExercisesTab(body) {
+    const list = readStore(STORAGE_KEYS.exercises, ROUTINE_EXERCISES_DEFAULT);
+
+    const rowsHtml = list.map((item, idx) => {
+      const safeHref = normalizeExerciseUrl(item.link);
+      return `
+        <tr>
+          <td>
+            <input
+              type="checkbox"
+              class="habit-check"
+              ${item.done ? "checked" : ""}
+              onchange="toggleExerciseDone(${idx}, this.checked)"
+            >
+          </td>
+          <td class="habit-name-cell">${item.name}</td>
+          <td
+            class="ex-link-cell"
+            contenteditable="true"
+            oninput="updateExerciseLink(${idx}, this.textContent)"
+          >${item.link || ""}</td>
+          <td>
+            <a
+              href="${safeHref || "#"}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ex-open-link ${safeHref ? "" : "empty"}"
+            >Ir</a>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="table-scroll-wrap">
+        <table class="planner-table">
+          <thead>
+            <tr>
+              <th>Hecho</th>
+              <th style="text-align:left;padding-left:6px;">Rutina</th>
+              <th style="text-align:left;padding-left:6px;">Link</th>
+              <th>Abrir</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function toggleExerciseDone(idx, isDone) {
+    const list = readStore(STORAGE_KEYS.exercises, ROUTINE_EXERCISES_DEFAULT);
+    if (list[idx]) {
+      list[idx].done = isDone;
+      writeStore(STORAGE_KEYS.exercises, list);
+    }
+  }
+
+  function updateExerciseLink(idx, rawText) {
+    const list = readStore(STORAGE_KEYS.exercises, ROUTINE_EXERCISES_DEFAULT);
+    if (!list[idx]) return;
+    list[idx].link = (rawText || "").trim();
+    writeStore(STORAGE_KEYS.exercises, list);
+
+    const row = document.querySelectorAll("#dayTabBody tbody tr")[idx];
+    const linkBtn = row?.querySelector(".ex-open-link");
+    const safeHref = normalizeExerciseUrl(list[idx].link);
+    if (linkBtn) {
+      linkBtn.href = safeHref || "#";
+      linkBtn.classList.toggle("empty", !safeHref);
+    }
+  }
+
+  setAutomaticDayHeading();
   renderTopProgressBars();
   renderGameStatPills();
 
