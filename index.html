@@ -947,7 +947,6 @@
     margin-bottom: 6px;
   }
 
-  /* Mood tracker + Journal */
   .mood-grid-pills {
     display: flex;
     flex-wrap: wrap;
@@ -1745,13 +1744,25 @@
     { name: "Estiramientos suaves de yoga", done: false, link: "" }
   ];
 
+  const MOOD_OPTIONS = [
+    "feliz",
+    "triste",
+    "enojada",
+    "ansiosa",
+    "asustada",
+    "tranquila",
+    "cansada",
+    "enfocada",
+    "orgullosa"
+  ];
+
   const STORAGE_KEYS = {
     doIt: "y2k_do_it_v1",
     habits: "y2k_habits_monthly_v1",
     meal: "y2k_meal_plan_v1",
     shopHave: "y2k_shop_have_v1",
     shopNeed: "y2k_shop_need_v1",
-    mood: "y2k_mood_tracker_v2",
+    mood: "y2k_mood_tracker_v3",
     exercises: "y2k_routine_exercises_v2"
   };
 
@@ -2117,14 +2128,19 @@
     buildList(needItems, STORAGE_KEYS.shopNeed, "needList", "needInput", "needAddBtn");
   }
 
-  /* 5. MOOD TRACKER SENCILLO + JOURNAL */
+  /* 5. MOOD TRACKER (SELECCIÓN MÚLTIPLE) + JOURNAL */
   function getMoodStore() {
     const monthKey = getMonthKey();
     const stored = readStore(STORAGE_KEYS.mood, null);
     if (stored && stored.monthKey === monthKey) {
+      const normalizedDays = {};
+      Object.entries(stored.days || {}).forEach(([dayKey, val]) => {
+        if (Array.isArray(val)) normalizedDays[dayKey] = val;
+        else if (typeof val === "string" && val.trim()) normalizedDays[dayKey] = [val.trim()];
+      });
       return {
         monthKey,
-        days: stored.days || {},
+        days: normalizedDays,
         journal: stored.journal || ""
       };
     }
@@ -2136,17 +2152,17 @@
   }
 
   function renderMoodAndJournalTab(body) {
-    const moods = ["♡ Feliz", "☆ Tranquila", "♪ Musical", "☁ Cansada", "✿ Enfocada"];
     const store = getMoodStore();
     const todayKey = String(new Date().getDate()).padStart(2, "0");
     const totalDaysInMonth = getDaysInCurrentMonth();
-    const selectedToday = store.days[todayKey] || "";
-    const loggedCount = Object.keys(store.days).length;
+    const selectedTodayList = Array.isArray(store.days[todayKey]) ? store.days[todayKey] : [];
+    const loggedCount = Object.values(store.days).filter((arr) => Array.isArray(arr) && arr.length > 0).length;
     const moodPct = Math.round((loggedCount / totalDaysInMonth) * 100);
 
     const historyPills = Object.entries(store.days)
+      .filter(([, arr]) => Array.isArray(arr) && arr.length > 0)
       .sort((a, b) => Number(a[0]) - Number(b[0]))
-      .map(([d, m]) => `<span class="mood-day-pill">Día ${d}: ${m}</span>`)
+      .map(([d, arr]) => `<span class="mood-day-pill">Día ${d}: ${arr.join(", ")}</span>`)
       .join("");
 
     body.innerHTML = `
@@ -2162,13 +2178,17 @@
       </div>
 
       <div class="mood-grid-pills">
-        ${moods.map((m) => `
-          <button
-            type="button"
-            class="mood-chip ${selectedToday === m ? "selected" : ""}"
-            onclick="setTodayMood('${m}')"
-          >${m}</button>
-        `).join("")}
+        ${MOOD_OPTIONS.map((m) => {
+          const isSel = selectedTodayList.includes(m);
+          return `
+            <button
+              type="button"
+              class="mood-chip ${isSel ? "selected" : ""}"
+              aria-pressed="${isSel}"
+              onclick="toggleTodayMood('${m}')"
+            >${m}</button>
+          `;
+        }).join("")}
       </div>
 
       <div class="journal-box">
@@ -2188,14 +2208,24 @@
     });
   }
 
-  function setTodayMood(moodLabel) {
+  function toggleTodayMood(moodLabel) {
     const store = getMoodStore();
     const todayKey = String(new Date().getDate()).padStart(2, "0");
-    if (store.days[todayKey] === moodLabel) {
-      delete store.days[todayKey];
+    const currentSet = new Set(Array.isArray(store.days[todayKey]) ? store.days[todayKey] : []);
+
+    if (currentSet.has(moodLabel)) {
+      currentSet.delete(moodLabel);
     } else {
-      store.days[todayKey] = moodLabel;
+      currentSet.add(moodLabel);
     }
+
+    const updatedArr = Array.from(currentSet);
+    if (updatedArr.length > 0) {
+      store.days[todayKey] = updatedArr;
+    } else {
+      delete store.days[todayKey];
+    }
+
     writeStore(STORAGE_KEYS.mood, store);
     if (currentOpenTab === "mood") renderDayTabContent("mood");
   }
