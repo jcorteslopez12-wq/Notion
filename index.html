@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +26,7 @@
   }
 
   /* =========================
-     SECCIÓN 1: PROGRESS + BANNER
+     SECTION 1: PROGRESS + BANNER
      ========================= */
   .top-section {
     width: 100%;
@@ -128,7 +128,7 @@
   }
 
   /* =========================
-     SECCIÓN 2: CONTENTS + GIF HÁMSTER
+     SECTION 2: CONTENTS + HAMSTER GIF
      ========================= */
   .contents-section {
     width: 100%;
@@ -232,7 +232,7 @@
   }
 
   /* =========================
-     SECCIÓN 3: MINIJUEGO ANIMADO
+     SECTION 3: ANIMATED MINIGAME
      ========================= */
   .minigame-wrap {
     display: none;
@@ -486,7 +486,7 @@
   }
 
   /* =========================
-     SECCIÓN 4: MUSIC STATION + IPOD
+     SECTION 4: MUSIC STATION + IPOD
      ========================= */
   .music-station-section {
     width: calc(100% - 20px);
@@ -617,7 +617,7 @@
   }
 
   /* =========================
-     SECCIÓN 5: DAY CARDS (6 PNGs) + PESTAÑA INTERNA
+     SECTION 5: DAY CARDS (6 PNGs) + INNER DRAWER
      ========================= */
   .day-cards-section {
     width: calc(100% - 20px);
@@ -1020,7 +1020,7 @@
 <body>
   <main class="page-wrapper">
 
-    <!-- SECCIÓN 1: CABECERA, PROGRESS OF THE DAY Y BANNER -->
+    <!-- SECTION 1: HEADER, PROGRESS OF THE DAY & BANNER -->
     <section id="sec-top-progress" class="top-section">
       <div class="top-pink-bar"></div>
 
@@ -1067,7 +1067,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 2: CONTENTS NO FUNCIONAL + GIF HÁMSTER + BOTÓN HOME -->
+    <!-- SECTION 2: CONTENTS + HAMSTER GIF + HOME BUTTON -->
     <section id="sec-contents" class="contents-section">
       <div class="contents-col">
         <h3 class="contents-title" contenteditable="true">•Contents☆⌒(＞。≪)</h3>
@@ -1096,7 +1096,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 3: MINIJUEGO ANIMADO CON HAMSTER-FONDO.PNG -->
+    <!-- SECTION 3: ANIMATED MINIGAME WITH HAMSTER-FONDO.PNG -->
     <section id="minigame" class="minigame-wrap" aria-label="Hamster minigame">
       <div class="game-top-grid">
         <div class="game-stage" id="gameStage">
@@ -1274,7 +1274,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 4: MUSIC STATION + IPOD NANO ROSA -->
+    <!-- SECTION 4: MUSIC STATION + PINK IPOD NANO -->
     <section id="sec-music-station" class="music-station-section" aria-label="Music station">
       <div class="music-station-row">
         <h2 class="music-station-title">Music<br>station</h2>
@@ -1283,7 +1283,7 @@
           <img src="./ipod-n.png" alt="iPod Nano" class="ipod-base-img">
 
           <div id="ipodScreen" class="ipod-screen-overlay">
-            <div class="ipod-screen-placeholder">Toca MENU para pegar URL</div>
+            <div class="ipod-screen-placeholder">Tap MENU to paste URL</div>
           </div>
 
           <button id="ipodMenuBtn" class="ipod-hotspot hs-menu" type="button" aria-label="Menu URL"></button>
@@ -1299,14 +1299,14 @@
           id="ipodUrlInput"
           class="ipod-url-input"
           type="text"
-          placeholder="Pega aquí tu URL de YouTube..."
-          aria-label="URL de música"
+          placeholder="Paste your YouTube URL here..."
+          aria-label="Music URL"
         >
         <button id="ipodSaveUrlBtn" class="ipod-url-save" type="button">Set</button>
       </div>
     </section>
 
-    <!-- SECCIÓN 5: BOTONES CON IMÁGENES PNG DEL DÍA + PESTAÑA INTERNA -->
+    <!-- SECTION 5: DAY PNG BUTTONS + INNER TAB DRAWER -->
     <section id="sec-day-cards" class="day-cards-section" aria-label="Day shortcuts">
       <h2 id="autoDayHeading" class="day-cards-header" contenteditable="true">Day ~17-12-2026~</h2>
 
@@ -1342,11 +1342,11 @@
         </button>
       </div>
 
-      <!-- Pestaña interna abierta sin salir de la página -->
+      <!-- Inner tab drawer without leaving the page -->
       <div id="dayTabDrawer" class="day-tab-drawer" aria-live="polite">
         <div class="day-tab-topbar">
           <span id="dayTabTitle" class="day-tab-title">Do it!</span>
-          <button type="button" class="day-tab-close" onclick="closeDayTab()">✕ Cerrar</button>
+          <button type="button" class="day-tab-close" onclick="closeDayTab()">✕ Close</button>
         </div>
         <div id="dayTabBody"></div>
       </div>
@@ -1590,7 +1590,7 @@
   }
 
   /* =========================
-     LÓGICA IPOD MUSIC STATION
+     MUSIC STATION IPOD LOGIC
      ========================= */
   const IPOD_STORAGE_KEY = "y2k_music_station_url";
 
@@ -1653,7 +1653,7 @@
 
     const embed = toEmbedUrl(rawUrl, autoplay);
     if (!embed) {
-      screen.innerHTML = `<div class="ipod-screen-placeholder">Toca MENU para pegar URL</div>`;
+      screen.innerHTML = `<div class="ipod-screen-placeholder">Tap MENU to paste URL</div>`;
       return;
     }
 
@@ -1711,7 +1711,7 @@
   });
 
   /* =========================
-     SECCIÓN 5: FECHA AUTO + PESTAÑAS INTERNAS
+     SECTION 5: AUTO DATE + INNER TABS
      ========================= */
   function setAutomaticDayHeading() {
     const heading = document.getElementById("autoDayHeading");
@@ -1731,39 +1731,39 @@
     "♡Hobby time~"
   ];
 
-  const WEEK_DAYS_SHORT = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
-  const WEEK_DAYS_FULL = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-  const MEAL_COLS = ["Desayuno", "snack", "almuerzo", "once", "cena"];
+  const WEEK_DAYS_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const WEEK_DAYS_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const MEAL_COLS = ["Breakfast", "Snack", "Lunch", "Afternoon snack", "Dinner"];
 
   const ROUTINE_EXERCISES_DEFAULT = [
-    { name: "Caminata rápida / trote ligero", done: false, link: "" },
-    { name: "Fuerza: abdomen y core", done: false, link: "" },
-    { name: "Fuerza: piernas y glúteos", done: false, link: "" },
-    { name: "Fuerza: espalda y brazos", done: false, link: "" },
-    { name: "Baile ligero", done: false, link: "" },
-    { name: "Estiramientos suaves de yoga", done: false, link: "" }
+    { name: "Brisk walk / light jog", done: false, link: "" },
+    { name: "Strength: abs & core", done: false, link: "" },
+    { name: "Strength: legs & glutes", done: false, link: "" },
+    { name: "Strength: back & arms", done: false, link: "" },
+    { name: "Light dance", done: false, link: "" },
+    { name: "Gentle yoga stretches", done: false, link: "" }
   ];
 
   const MOOD_OPTIONS = [
-    "feliz",
-    "triste",
-    "enojada",
-    "ansiosa",
-    "asustada",
-    "tranquila",
-    "cansada",
-    "enfocada",
-    "orgullosa"
+    "happy",
+    "sad",
+    "angry",
+    "anxious",
+    "scared",
+    "calm",
+    "tired",
+    "focused",
+    "proud"
   ];
 
   const STORAGE_KEYS = {
-    doIt: "y2k_do_it_v1",
-    habits: "y2k_habits_monthly_v1",
-    meal: "y2k_meal_plan_v1",
-    shopHave: "y2k_shop_have_v1",
-    shopNeed: "y2k_shop_need_v1",
-    mood: "y2k_mood_tracker_v3",
-    exercises: "y2k_routine_exercises_v2"
+    doIt: "y2k_do_it_en_v1",
+    habits: "y2k_habits_monthly_en_v1",
+    meal: "y2k_meal_plan_en_v1",
+    shopHave: "y2k_shop_have_en_v1",
+    shopNeed: "y2k_shop_need_en_v1",
+    mood: "y2k_mood_tracker_en_v1",
+    exercises: "y2k_routine_exercises_en_v1"
   };
 
   function readStore(key, fallback) {
@@ -1809,11 +1809,11 @@
     });
 
     const labels = {
-      "do-it": "Do it! — Checklist por hacer",
-      habits: "Habits — Semanal & Progreso mensual",
+      "do-it": "Do it! — To-do checklist",
+      habits: "Habits — Weekly & Monthly progress",
       mood: "Mood tracker & Journal",
-      meal: "Meal plan — Menú semanal",
-      exercises: "Exercises — Links de tu rutina",
+      meal: "Meal plan — Weekly menu",
+      exercises: "Exercises — Routine links",
       shopping: "Shopping — Have & Need"
     };
 
@@ -1843,13 +1843,13 @@
   /* 1. DO IT! */
   function renderDoItTab(body) {
     const items = readStore(STORAGE_KEYS.doIt, [
-      { id: 1, text: "Revisar pendientes de hoy", done: false }
+      { id: 1, text: "Check today's to-dos", done: false }
     ]);
 
     body.innerHTML = `
       <div class="mini-add-row">
-        <input id="doItInput" class="mini-input" type="text" placeholder="Nueva tarea por hacer...">
-        <button id="doItAddBtn" class="mini-btn" type="button">+ Añadir</button>
+        <input id="doItInput" class="mini-input" type="text" placeholder="New task to do...">
+        <button id="doItAddBtn" class="mini-btn" type="button">+ Add</button>
       </div>
       <div id="doItList" class="todo-list-box"></div>
     `;
@@ -1960,7 +1960,7 @@
     body.innerHTML = `
       <div class="monthly-summary-box">
         <div class="monthly-summary-top">
-          <span>Progreso mensual (${data.monthKey})</span>
+          <span>Monthly progress (${data.monthKey})</span>
           <span>${monthlyPct}% (${totalMonthMarks}/${maxPossibleMonthMarks})</span>
         </div>
         <div class="monthly-bar-track">
@@ -1972,7 +1972,7 @@
         <table class="planner-table">
           <thead>
             <tr>
-              <th style="text-align:left;padding-left:6px;">Hábito</th>
+              <th style="text-align:left;padding-left:6px;">Habit</th>
               ${WEEK_DAYS_SHORT.map((d) => `<th>${d}</th>`).join("")}
             </tr>
           </thead>
@@ -2001,18 +2001,23 @@
   /* 3. MEAL PLAN */
   function renderMealTab(body) {
     const defaultMeals = WEEK_DAYS_FULL.map((day) => ({
-      day, desayuno: "", snack: "", almuerzo: "", once: "", cena: ""
+      day,
+      breakfast: "",
+      snack: "",
+      lunch: "",
+      afternoonSnack: "",
+      dinner: ""
     }));
     const meals = readStore(STORAGE_KEYS.meal, defaultMeals);
 
     const rowsHtml = meals.map((row, rIdx) => `
       <tr>
         <td class="meal-day-cell">${row.day}</td>
-        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'desayuno', this.textContent)">${row.desayuno || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'breakfast', this.textContent)">${row.breakfast || ""}</td>
         <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'snack', this.textContent)">${row.snack || ""}</td>
-        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'almuerzo', this.textContent)">${row.almuerzo || ""}</td>
-        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'once', this.textContent)">${row.once || ""}</td>
-        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'cena', this.textContent)">${row.cena || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'lunch', this.textContent)">${row.lunch || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'afternoonSnack', this.textContent)">${row.afternoonSnack || ""}</td>
+        <td class="meal-edit-cell" contenteditable="true" oninput="updateMealCell(${rIdx}, 'dinner', this.textContent)">${row.dinner || ""}</td>
       </tr>
     `).join("");
 
@@ -2021,7 +2026,7 @@
         <table class="planner-table">
           <thead>
             <tr>
-              <th>Día</th>
+              <th>Day</th>
               ${MEAL_COLS.map((c) => `<th>${c}</th>`).join("")}
             </tr>
           </thead>
@@ -2035,7 +2040,12 @@
 
   function updateMealCell(rIdx, field, text) {
     const defaultMeals = WEEK_DAYS_FULL.map((day) => ({
-      day, desayuno: "", snack: "", almuerzo: "", once: "", cena: ""
+      day,
+      breakfast: "",
+      snack: "",
+      lunch: "",
+      afternoonSnack: "",
+      dinner: ""
     }));
     const meals = readStore(STORAGE_KEYS.meal, defaultMeals);
     if (meals[rIdx]) {
@@ -2054,7 +2064,7 @@
         <div class="shop-col-card">
           <div class="shop-col-title">Have ✓</div>
           <div class="mini-add-row">
-            <input id="haveInput" class="mini-input" type="text" placeholder="Ya tengo...">
+            <input id="haveInput" class="mini-input" type="text" placeholder="Already have...">
             <button id="haveAddBtn" class="mini-btn" type="button">+ Have</button>
           </div>
           <div id="haveList" class="todo-list-box"></div>
@@ -2063,7 +2073,7 @@
         <div class="shop-col-card">
           <div class="shop-col-title">Need ☆</div>
           <div class="mini-add-row">
-            <input id="needInput" class="mini-input" type="text" placeholder="Necesito comprar...">
+            <input id="needInput" class="mini-input" type="text" placeholder="Need to buy...">
             <button id="needAddBtn" class="mini-btn pink" type="button">+ Need</button>
           </div>
           <div id="needList" class="todo-list-box"></div>
@@ -2128,7 +2138,7 @@
     buildList(needItems, STORAGE_KEYS.shopNeed, "needList", "needInput", "needAddBtn");
   }
 
-  /* 5. MOOD TRACKER (SELECCIÓN MÚLTIPLE) + JOURNAL */
+  /* 5. MOOD TRACKER (MULTI-SELECT) + JOURNAL */
   function getMoodStore() {
     const monthKey = getMonthKey();
     const stored = readStore(STORAGE_KEYS.mood, null);
@@ -2162,14 +2172,14 @@
     const historyPills = Object.entries(store.days)
       .filter(([, arr]) => Array.isArray(arr) && arr.length > 0)
       .sort((a, b) => Number(a[0]) - Number(b[0]))
-      .map(([d, arr]) => `<span class="mood-day-pill">Día ${d}: ${arr.join(", ")}</span>`)
+      .map(([d, arr]) => `<span class="mood-day-pill">Day ${d}: ${arr.join(", ")}</span>`)
       .join("");
 
     body.innerHTML = `
       <div class="monthly-summary-box">
         <div class="monthly-summary-top">
           <span>Mood tracker (${store.monthKey})</span>
-          <span>${loggedCount}/${totalDaysInMonth} días (${moodPct}%)</span>
+          <span>${loggedCount}/${totalDaysInMonth} days (${moodPct}%)</span>
         </div>
         <div class="monthly-bar-track">
           <div class="monthly-bar-fill" style="width:${moodPct}%"></div>
@@ -2196,7 +2206,7 @@
         <textarea
           id="dayJournalArea"
           class="journal-textarea"
-          placeholder="Escribe tus pensamientos o reflexiones de hoy..."
+          placeholder="Write your thoughts or reflections for today..."
         >${store.journal || ""}</textarea>
       </div>
     `;
@@ -2230,7 +2240,7 @@
     if (currentOpenTab === "mood") renderDayTabContent("mood");
   }
 
-  /* 6. EXERCISES (TABLA CON LINKS SEGÚN TU RUTINA) */
+  /* 6. EXERCISES (TABLE WITH ROUTINE LINKS) */
   function normalizeExerciseUrl(raw) {
     const trimmed = (raw || "").trim();
     if (!trimmed) return "";
@@ -2266,7 +2276,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="ex-open-link ${safeHref ? "" : "empty"}"
-            >Ir</a>
+            >Open</a>
           </td>
         </tr>
       `;
@@ -2277,10 +2287,10 @@
         <table class="planner-table">
           <thead>
             <tr>
-              <th>Hecho</th>
-              <th style="text-align:left;padding-left:6px;">Rutina</th>
+              <th>Done</th>
+              <th style="text-align:left;padding-left:6px;">Routine</th>
               <th style="text-align:left;padding-left:6px;">Link</th>
-              <th>Abrir</th>
+              <th>Open</th>
             </tr>
           </thead>
           <tbody>
