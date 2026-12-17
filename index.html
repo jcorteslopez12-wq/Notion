@@ -22,6 +22,7 @@
     max-width: 480px;
     margin: 0 auto;
     background: #ffffff;
+    padding-bottom: 16px;
   }
 
   /* =========================
@@ -475,6 +476,175 @@
   .game-reset-btn:active {
     background: #fff0f6;
   }
+
+  /* =========================
+     SECCIÓN 4: MUSIC STATION + IPOD
+     ========================= */
+  .music-station-section {
+    width: calc(100% - 20px);
+    margin: 8px auto 0;
+    padding: 12px 12px;
+    border-radius: 18px;
+    background: #fff4bd;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .music-station-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .music-station-title {
+    font-size: clamp(15px, 4.4vw, 18px);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #e97da8;
+    flex: 0 0 auto;
+    min-width: 82px;
+  }
+
+  .ipod-device-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 310px;
+    margin-left: auto;
+    aspect-ratio: 310 / 138;
+    user-select: none;
+  }
+
+  .ipod-base-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Pantalla blanca interior de ./ipod-n.png */
+  .ipod-screen-overlay {
+    position: absolute;
+    left: 11.2%;
+    top: 16.5%;
+    width: 41.2%;
+    height: 67%;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ipod-screen-overlay iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .ipod-screen-placeholder {
+    padding: 4px;
+    text-align: center;
+    font-size: 7.5px;
+    line-height: 1.25;
+    color: #c27898;
+    font-weight: 600;
+  }
+
+  /* Hotspots invisibles sobre la click wheel de ./ipod-n.png */
+  .ipod-hotspot {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .ipod-hotspot:active {
+    background: rgba(233, 125, 168, 0.16);
+    border-radius: 999px;
+  }
+
+  .hs-menu {
+    left: 66%;
+    top: 16%;
+    width: 16%;
+    height: 16%;
+  }
+
+  .hs-prev {
+    left: 58.5%;
+    top: 41%;
+    width: 11%;
+    height: 18%;
+  }
+
+  .hs-next {
+    left: 81.5%;
+    top: 41%;
+    width: 11%;
+    height: 18%;
+  }
+
+  .hs-play {
+    left: 68%;
+    top: 66%;
+    width: 12%;
+    height: 17%;
+  }
+
+  .hs-center {
+    left: 69.5%;
+    top: 41.5%;
+    width: 9%;
+    height: 17%;
+    border-radius: 50%;
+  }
+
+  .ipod-url-bar {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.5px solid #f0c2d5;
+    border-radius: 999px;
+    padding: 3px 4px 3px 9px;
+  }
+
+  .ipod-url-bar.open {
+    display: flex;
+  }
+
+  .ipod-url-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    color: #382a31;
+    outline: none;
+  }
+
+  .ipod-url-save {
+    border: none;
+    border-radius: 999px;
+    background: #f7b8d4;
+    color: #7d3656;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ipod-url-save:active {
+    transform: scale(0.95);
+  }
 </style>
 </head>
 <body>
@@ -740,6 +910,42 @@
       </div>
     </section>
 
+    <!-- SECCIÓN 4: MUSIC STATION + IPOD NANO ROSA -->
+    <section id="sec-music-station" class="music-station-section" aria-label="Music station">
+      <div class="music-station-row">
+        <h2 class="music-station-title">Music<br>station</h2>
+
+        <div class="ipod-device-wrap">
+          <img
+            src="./ipod-n.png"
+            alt="iPod Nano"
+            class="ipod-base-img"
+          >
+
+          <div id="ipodScreen" class="ipod-screen-overlay">
+            <div class="ipod-screen-placeholder">Toca MENU para pegar URL</div>
+          </div>
+
+          <button id="ipodMenuBtn" class="ipod-hotspot hs-menu" type="button" aria-label="Menu URL"></button>
+          <button id="ipodPrevBtn" class="ipod-hotspot hs-prev" type="button" aria-label="Previous"></button>
+          <button id="ipodNextBtn" class="ipod-hotspot hs-next" type="button" aria-label="Next"></button>
+          <button id="ipodPlayBtn" class="ipod-hotspot hs-play" type="button" aria-label="Play"></button>
+          <button id="ipodCenterBtn" class="ipod-hotspot hs-center" type="button" aria-label="Center"></button>
+        </div>
+      </div>
+
+      <div id="ipodUrlBar" class="ipod-url-bar">
+        <input
+          id="ipodUrlInput"
+          class="ipod-url-input"
+          type="text"
+          placeholder="Pega aquí tu URL de YouTube..."
+          aria-label="URL de música"
+        >
+        <button id="ipodSaveUrlBtn" class="ipod-url-save" type="button">Set</button>
+      </div>
+    </section>
+
   </main>
 
 <script>
@@ -946,8 +1152,142 @@
     });
   }
 
+  /* =========================
+     LÓGICA IPOD MUSIC STATION
+     ========================= */
+  const IPOD_STORAGE_KEY = "y2k_music_station_url";
+
+  function toEmbedUrl(rawUrl, autoplay = false) {
+    if (!rawUrl) return null;
+    let clean = rawUrl.trim();
+    if (!clean) return null;
+    if (!/^https?:\/\//i.test(clean) && /^[a-zA-Z0-9_-]{8,}$/.test(clean)) {
+      clean = `https://www.youtube.com/watch?v=${clean}`;
+    }
+
+    try {
+      const u = new URL(clean);
+      const listId = u.searchParams.get("list");
+      let videoId = u.searchParams.get("v");
+
+      if (!videoId && u.hostname.includes("youtu.be")) {
+        videoId = u.pathname.replace(/^\/+/, "").split("/")[0] || null;
+      }
+      if (!videoId && u.pathname.includes("/shorts/")) {
+        videoId = u.pathname.split("/shorts/")[1]?.split("/")[0] || null;
+      }
+      if (!videoId && u.pathname.includes("/embed/")) {
+        videoId = u.pathname.split("/embed/")[1]?.split("/")[0] || null;
+      }
+
+      if (videoId || listId) {
+        let base = "";
+        if (videoId && listId) {
+          base = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?list=${encodeURIComponent(listId)}&rel=0`;
+        } else if (videoId) {
+          base = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0`;
+        } else {
+          base = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&rel=0`;
+        }
+        return autoplay ? `${base}&autoplay=1` : base;
+      }
+
+      return u.toString();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getInitialMusicUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("yt") || params.get("music") || params.get("url");
+    if (q) return q;
+    try {
+      return localStorage.getItem(IPOD_STORAGE_KEY) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function renderIpodScreen(rawUrl, autoplay = false) {
+    const screen = document.getElementById("ipodScreen");
+    const input = document.getElementById("ipodUrlInput");
+    if (!screen) return;
+
+    const embed = toEmbedUrl(rawUrl, autoplay);
+    if (!embed) {
+      screen.innerHTML = `<div class="ipod-screen-placeholder">Toca MENU para pegar URL</div>`;
+      return;
+    }
+
+    try {
+      localStorage.setItem(IPOD_STORAGE_KEY, rawUrl.trim());
+    } catch (_) {}
+
+    if (input) input.value = rawUrl.trim();
+    screen.innerHTML = `
+      <iframe
+        src="${embed}"
+        title="Music station player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    `;
+  }
+
+  const ipodUrlBar = document.getElementById("ipodUrlBar");
+  const ipodUrlInput = document.getElementById("ipodUrlInput");
+  const ipodSaveUrlBtn = document.getElementById("ipodSaveUrlBtn");
+
+  function toggleUrlEditor(forceOpen) {
+    if (!ipodUrlBar) return;
+    const next = typeof forceOpen === "boolean" ? forceOpen : !ipodUrlBar.classList.contains("open");
+    ipodUrlBar.classList.toggle("open", next);
+    if (next && ipodUrlInput) {
+      ipodUrlInput.focus();
+    }
+  }
+
+  document.getElementById("ipodMenuBtn")?.addEventListener("click", () => toggleUrlEditor());
+  document.getElementById("ipodCenterBtn")?.addEventListener("click", () => toggleUrlEditor());
+
+  document.getElementById("ipodPlayBtn")?.addEventListener("click", () => {
+    const val = (ipodUrlInput && ipodUrlInput.value) || getInitialMusicUrl();
+    if (val) {
+      renderIpodScreen(val, true);
+    } else {
+      toggleUrlEditor(true);
+    }
+  });
+
+  document.getElementById("ipodPrevBtn")?.addEventListener("click", () => {
+    const val = (ipodUrlInput && ipodUrlInput.value) || getInitialMusicUrl();
+    if (val) renderIpodScreen(val, false);
+  });
+
+  document.getElementById("ipodNextBtn")?.addEventListener("click", () => {
+    const val = (ipodUrlInput && ipodUrlInput.value) || getInitialMusicUrl();
+    if (val) renderIpodScreen(val, true);
+  });
+
+  ipodSaveUrlBtn?.addEventListener("click", () => {
+    const val = ipodUrlInput ? ipodUrlInput.value : "";
+    renderIpodScreen(val, true);
+  });
+
+  ipodUrlInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      renderIpodScreen(e.target.value, true);
+    }
+  });
+
   renderTopProgressBars();
   renderGameStatPills();
+
+  const initialMusic = getInitialMusicUrl();
+  if (initialMusic) {
+    renderIpodScreen(initialMusic, false);
+  }
 </script>
 </body>
 </html>
