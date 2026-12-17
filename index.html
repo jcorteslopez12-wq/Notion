@@ -208,6 +208,7 @@
     object-fit: contain;
     image-rendering: pixelated;
     display: block;
+    mix-blend-mode: multiply;
   }
 
   .home-btn {
@@ -231,7 +232,7 @@
   }
 
   /* =========================
-     SECCIÓN 3: MINIJUEGO COMPACTO
+     SECCIÓN 3: MINIJUEGO ANIMADO
      ========================= */
   .minigame-wrap {
     display: none;
@@ -267,69 +268,59 @@
     height: 152px;
     border-radius: 10px;
     background-color: #dff4ff;
-    background-image: url('./game-background.png');
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding: 6px 6px 8px;
-    overflow: hidden;
+    padding: 6px;
   }
 
-  .game-hamster-img {
-    width: 78px;
-    height: 78px;
-    object-fit: contain;
+  .stage-scene-img {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    object-fit: cover;
     image-rendering: pixelated;
-    filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.85));
-    transition: transform 0.18s ease;
+    animation: idleBreath 2.8s ease-in-out infinite;
+    transition: transform 0.2s ease, filter 0.25s ease;
     z-index: 1;
   }
 
-  .game-hamster-img.bounce {
-    transform: scale(1.04);
+  @keyframes idleBreath {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.02) translateY(-1.5px); }
   }
 
-  .game-stage.action-mode {
-    background-image: none !important;
-    background-color: #ffffff;
-    padding: 0;
-    justify-content: center;
+  .stage-scene-img.action-hop {
+    animation: actionHop 0.45s ease infinite;
   }
 
-  .game-stage.action-mode .game-hamster-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #ffffff;
-    filter: none;
+  @keyframes actionHop {
+    0%, 100% { transform: scale(1.02) translateY(0); }
+    50% { transform: scale(1.05) translateY(-4px); }
+  }
+
+  .stage-scene-img.mode-active-anim {
+    animation: modePulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes modePulse {
+    0%, 100% { transform: scale(1.01); filter: brightness(1); }
+    50% { transform: scale(1.03); filter: brightness(1.05); }
   }
 
   .game-status-tag {
     position: relative;
     z-index: 2;
-    margin-top: 3px;
     font-size: 9px;
     font-weight: 700;
     color: #382a31;
-    background: rgba(255, 255, 255, 0.88);
-    padding: 1px 7px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1px 8px;
     border-radius: 999px;
     text-align: center;
-  }
-
-  .game-stage.action-mode .game-status-tag {
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 0;
-    background: rgba(255, 255, 255, 0.92);
   }
 
   .mode-timer-pill {
@@ -381,14 +372,14 @@
   .game-bottom-panel {
     background: #f5c6dc;
     border-radius: 12px;
-    padding: 7px 7px 6px;
+    padding: 8px 8px 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
   }
 
-  .pixel-buttons-area {
+  .pastel-buttons-area {
     flex: 1.5;
     display: flex;
     flex-direction: column;
@@ -396,53 +387,53 @@
     min-width: 0;
   }
 
-  .pixel-btn-row {
+  .pastel-btn-row {
     display: flex;
     flex-wrap: nowrap;
-    gap: 5px;
-    align-items: center;
+    gap: 6px;
+    align-items: flex-start;
   }
 
-  .pixel-btn-unit {
+  .pastel-btn-unit {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 0;
   }
 
-  .pixel-action-btn {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1.8px solid #e39ec0;
-    background: #ffffff;
+  /* Botones limpios sin círculo exterior, en amarillo pastel monocromático */
+  .pastel-icon-btn {
+    border: none;
+    background: transparent;
+    padding: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 1px 4px rgba(176, 92, 132, 0.14);
-    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.12s ease, filter 0.15s ease;
   }
 
-  .pixel-action-btn:active {
-    transform: scale(0.92);
+  .pastel-icon-btn:hover {
+    transform: translateY(-2px);
   }
 
-  .pixel-action-btn.toggled-on {
-    background: #ffe3f0;
-    border-color: #c85a8b;
-    box-shadow: 0 0 0 2px rgba(200, 90, 139, 0.25);
+  .pastel-icon-btn:active {
+    transform: scale(0.9);
   }
 
-  .pixel-svg {
-    width: 22px;
-    height: 22px;
+  .pastel-icon-btn.toggled-on {
+    transform: translateY(-2px) scale(1.06);
+    filter: drop-shadow(0 0 4px rgba(232, 194, 72, 0.9));
+  }
+
+  .pastel-pixel-svg {
+    width: 30px;
+    height: 30px;
     shape-rendering: crispEdges;
     display: block;
   }
 
-  .pixel-btn-label {
+  .pastel-btn-label {
     font-size: 7.5px;
     font-weight: 700;
     color: #8c4d69;
@@ -468,6 +459,7 @@
     image-rendering: pixelated;
     border-radius: 50%;
     display: block;
+    animation: idleBreath 3.2s ease-in-out infinite;
   }
 
   .game-reset-btn {
@@ -560,17 +552,17 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 3: MINIJUEGO COMPACTO DEL HÁMSTER -->
+    <!-- SECCIÓN 3: MINIJUEGO ANIMADO CON HAMSTER-FONDO.PNG -->
     <section id="minigame" class="minigame-wrap" aria-label="Hamster minigame">
       <div class="game-top-grid">
         <div class="game-stage" id="gameStage">
           <span id="modeTimerPill" class="mode-timer-pill">00:00</span>
           <img
-            id="gameHamsterImg"
-            src="./hamster-pet.png"
-            alt="Hamster action"
-            class="game-hamster-img"
-            onerror="this.onerror=null; this.src='./hamster-pet.png';"
+            id="stageSceneImg"
+            src="./hamster-fondo.png"
+            alt="Hamster scene"
+            class="stage-scene-img"
+            onerror="this.onerror=null; this.src='./hamster-fondo.png';"
           >
           <span id="gameStatusTag" class="game-status-tag">* Ready *</span>
         </div>
@@ -600,135 +592,135 @@
       </div>
 
       <div class="game-bottom-panel">
-        <div class="pixel-buttons-area">
+        <div class="pastel-buttons-area">
           <!-- Fila 1: Water (8 clicks), Sleep (toggle + timer), Food (4 clicks), Exercise (2 clicks), Joy (2 clicks) -->
-          <div class="pixel-btn-row">
+          <div class="pastel-btn-row">
             <!-- 1. Water: 100 / 8 = 12.5% por click -->
-            <div class="pixel-btn-unit">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-water"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Water"
-                onclick="addProgressStat('water', 12.5, './hamster-drink.png', '* Sip *')"
+                onclick="addProgressStat('water', 12.5, '* Sip *')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="5" y="2" width="6" height="1" fill="#4f9cd9"/>
-                  <rect x="4" y="3" width="8" height="2" fill="#bce8ff"/>
-                  <rect x="7" y="1" width="2" height="5" fill="#e86b9a"/>
-                  <rect x="4" y="5" width="8" height="9" fill="#63b8f5"/>
-                  <rect x="5" y="6" width="2" height="6" fill="#a8e1ff"/>
-                  <rect x="4" y="14" width="8" height="1" fill="#3a7cb0"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="5" y="2" width="6" height="1" fill="#e5c158"/>
+                  <rect x="4" y="3" width="8" height="2" fill="#faeb9e"/>
+                  <rect x="7" y="1" width="2" height="5" fill="#d9b13d"/>
+                  <rect x="4" y="5" width="8" height="9" fill="#f5d976"/>
+                  <rect x="5" y="6" width="2" height="6" fill="#fcf0b8"/>
+                  <rect x="4" y="14" width="8" height="1" fill="#cfa634"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Water</span>
+              <span class="pastel-btn-label">Water</span>
             </div>
 
             <!-- 2. Sleep: toggle manual + temporizador -->
-            <div class="pixel-btn-unit">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-sleep"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Sleep"
                 aria-pressed="false"
                 onclick="toggleTimedMode('sleep')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="9" y="2" width="4" height="4" fill="#f7d547"/>
-                  <rect x="10" y="3" width="2" height="2" fill="#fff3a8"/>
-                  <rect x="3" y="8" width="9" height="4" fill="#ffffff"/>
-                  <rect x="4" y="6" width="5" height="2" fill="#ffffff"/>
-                  <rect x="2" y="9" width="11" height="3" fill="#e6f2ff"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="9" y="2" width="4" height="4" fill="#f2d16b"/>
+                  <rect x="10" y="3" width="2" height="2" fill="#fcf0b8"/>
+                  <rect x="3" y="8" width="9" height="4" fill="#faeb9e"/>
+                  <rect x="4" y="6" width="5" height="2" fill="#f7de88"/>
+                  <rect x="2" y="9" width="11" height="3" fill="#e8c761"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Sleep</span>
+              <span class="pastel-btn-label">Sleep</span>
             </div>
 
             <!-- 3. Food: 100 / 4 = 25% por click -->
-            <div class="pixel-btn-unit">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-food"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Food"
-                onclick="addProgressStat('food', 25, './hamster-eat.png', '* Munch *')"
+                onclick="addProgressStat('food', 25, '* Munch *')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="8" y="1" width="2" height="2" fill="#6b4423"/>
-                  <rect x="6" y="2" width="2" height="2" fill="#58b847"/>
-                  <rect x="4" y="4" width="8" height="9" fill="#eb4b4b"/>
-                  <rect x="5" y="5" width="6" height="7" fill="#fff2b2"/>
-                  <rect x="7" y="7" width="1" height="1" fill="#6b4423"/>
-                  <rect x="9" y="7" width="1" height="1" fill="#6b4423"/>
-                  <rect x="5" y="13" width="6" height="1" fill="#c93636"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="8" y="1" width="2" height="2" fill="#cfa634"/>
+                  <rect x="6" y="2" width="2" height="2" fill="#e5c158"/>
+                  <rect x="4" y="4" width="8" height="9" fill="#f5d976"/>
+                  <rect x="5" y="5" width="6" height="7" fill="#fcf0b8"/>
+                  <rect x="7" y="7" width="1" height="1" fill="#cfa634"/>
+                  <rect x="9" y="7" width="1" height="1" fill="#cfa634"/>
+                  <rect x="5" y="13" width="6" height="1" fill="#d9b13d"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Food</span>
+              <span class="pastel-btn-label">Food</span>
             </div>
 
             <!-- 4. Exercise: 100 / 2 = 50% por click -->
-            <div class="pixel-btn-unit">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-exercise"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Exercise"
-                onclick="addProgressStat('exercise', 50, './hamster-exercise.png', '* Workout *')"
+                onclick="addProgressStat('exercise', 50, '* Workout *')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="2" y="5" width="2" height="6" fill="#d97aa6"/>
-                  <rect x="4" y="6" width="1" height="4" fill="#f5b8d5"/>
-                  <rect x="5" y="7" width="6" height="2" fill="#c98aa8"/>
-                  <rect x="11" y="6" width="1" height="4" fill="#f5b8d5"/>
-                  <rect x="12" y="5" width="2" height="6" fill="#d97aa6"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="2" y="5" width="2" height="6" fill="#e5c158"/>
+                  <rect x="4" y="6" width="1" height="4" fill="#fcf0b8"/>
+                  <rect x="5" y="7" width="6" height="2" fill="#f5d976"/>
+                  <rect x="11" y="6" width="1" height="4" fill="#fcf0b8"/>
+                  <rect x="12" y="5" width="2" height="6" fill="#e5c158"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Exercise</span>
+              <span class="pastel-btn-label">Exercise</span>
             </div>
 
             <!-- 5. Joy: 100 / 2 = 50% por click -->
-            <div class="pixel-btn-unit">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-joy"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Joy"
-                onclick="addProgressStat('joy', 50, './hamster-joy.png', '* concentration *')"
+                onclick="addProgressStat('joy', 50, '* Joy *')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="7" y="1" width="2" height="2" fill="#ffd43b"/>
-                  <rect x="7" y="13" width="2" height="2" fill="#ffd43b"/>
-                  <rect x="1" y="7" width="2" height="2" fill="#ffd43b"/>
-                  <rect x="13" y="7" width="2" height="2" fill="#ffd43b"/>
-                  <rect x="5" y="5" width="6" height="6" fill="#ffe066"/>
-                  <rect x="6" y="6" width="4" height="4" fill="#fff3bf"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="7" y="1" width="2" height="2" fill="#f2d16b"/>
+                  <rect x="7" y="13" width="2" height="2" fill="#f2d16b"/>
+                  <rect x="1" y="7" width="2" height="2" fill="#f2d16b"/>
+                  <rect x="13" y="7" width="2" height="2" fill="#f2d16b"/>
+                  <rect x="5" y="5" width="6" height="6" fill="#f7de88"/>
+                  <rect x="6" y="6" width="4" height="4" fill="#fcf0b8"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Joy</span>
+              <span class="pastel-btn-label">Joy</span>
             </div>
           </div>
 
           <!-- Fila 2: Going out (toggle manual + temporizador, sin barra de progreso) -->
-          <div class="pixel-btn-row">
-            <div class="pixel-btn-unit">
+          <div class="pastel-btn-row">
+            <div class="pastel-btn-unit">
               <button
                 id="btn-going-out"
-                class="pixel-action-btn"
+                class="pastel-icon-btn"
                 type="button"
                 aria-label="Going out"
                 aria-pressed="false"
                 onclick="toggleTimedMode('going-out')"
               >
-                <svg class="pixel-svg" viewBox="0 0 16 16">
-                  <rect x="6" y="2" width="4" height="2" fill="#6e3f25"/>
-                  <rect x="3" y="4" width="10" height="9" fill="#9c5a34"/>
-                  <rect x="4" y="5" width="8" height="2" fill="#bf764b"/>
-                  <rect x="7" y="8" width="2" height="2" fill="#ffd43b"/>
-                  <rect x="3" y="13" width="10" height="1" fill="#5c321b"/>
+                <svg class="pastel-pixel-svg" viewBox="0 0 16 16">
+                  <rect x="6" y="2" width="4" height="2" fill="#cfa634"/>
+                  <rect x="3" y="4" width="10" height="9" fill="#f5d976"/>
+                  <rect x="4" y="5" width="8" height="2" fill="#fcf0b8"/>
+                  <rect x="7" y="8" width="2" height="2" fill="#d9b13d"/>
+                  <rect x="3" y="13" width="10" height="1" fill="#cfa634"/>
                 </svg>
               </button>
-              <span class="pixel-btn-label">Going out</span>
+              <span class="pastel-btn-label">Going out</span>
             </div>
           </div>
         </div>
@@ -797,58 +789,32 @@
     });
   }
 
-  function bounceHamster() {
-    const img = document.getElementById("gameHamsterImg");
+  function applyStageAnimationState(animType) {
+    const img = document.getElementById("stageSceneImg");
     if (!img) return;
-    img.classList.remove("bounce");
-    void img.offsetWidth;
-    img.classList.add("bounce");
-    setTimeout(() => img.classList.remove("bounce"), 220);
-  }
-
-  function setStageScene({ src, captionText, fullActionMode }) {
-    const stage = document.getElementById("gameStage");
-    const img = document.getElementById("gameHamsterImg");
-    const tag = document.getElementById("gameStatusTag");
-
-    if (stage) {
-      stage.classList.toggle("action-mode", Boolean(fullActionMode));
+    img.classList.remove("action-hop", "mode-active-anim");
+    if (animType === "hop") {
+      void img.offsetWidth;
+      img.classList.add("action-hop");
+    } else if (animType === "mode") {
+      img.classList.add("mode-active-anim");
     }
-    if (img && src) {
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = "./hamster-pet.png";
-      };
-      img.src = src;
-    }
-    if (tag && captionText) {
-      tag.textContent = captionText;
-    }
-    bounceHamster();
   }
 
   function restoreDefaultScene() {
+    const tag = document.getElementById("gameStatusTag");
     if (activeTimedMode === "sleep") {
-      setStageScene({
-        src: "./hamster-sleep.png",
-        captionText: "Zz z",
-        fullActionMode: true
-      });
+      if (tag) tag.textContent = "Zz z";
+      applyStageAnimationState("mode");
       return;
     }
     if (activeTimedMode === "going-out") {
-      setStageScene({
-        src: "./hamster-worker.png",
-        captionText: "* out in the world *",
-        fullActionMode: true
-      });
+      if (tag) tag.textContent = "* out in the world *";
+      applyStageAnimationState("mode");
       return;
     }
-    setStageScene({
-      src: "./hamster-pet.png",
-      captionText: "* Ready *",
-      fullActionMode: false
-    });
+    if (tag) tag.textContent = "* Ready *";
+    applyStageAnimationState("idle");
   }
 
   function formatTimer(totalSec) {
@@ -899,7 +865,6 @@
       quickActionTimeoutId = null;
     }
 
-    // Si ya está activo este mismo modo, lo desactiva manualmente
     if (activeTimedMode === modeName) {
       stopTimedMode(true);
       return;
@@ -936,17 +901,15 @@
     }, 1000);
   }
 
-  function addProgressStat(statKey, amount, imgSrc, labelText) {
+  function addProgressStat(statKey, amount, labelText) {
     const stats = getHamsterStats();
     const current = Number(stats[statKey] || 0);
     stats[statKey] = Math.min(100, current + amount);
     saveHamsterStats(stats);
 
-    setStageScene({
-      src: imgSrc,
-      captionText: labelText,
-      fullActionMode: true
-    });
+    const tag = document.getElementById("gameStatusTag");
+    if (tag && labelText) tag.textContent = labelText;
+    applyStageAnimationState("hop");
 
     if (quickActionTimeoutId) {
       clearTimeout(quickActionTimeoutId);
